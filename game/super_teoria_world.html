@@ -2,276 +2,186 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Super Teoria World: Autopoiese 16-Bit (PROTÓTIPO) — CNPq / PPGD UNISINOS</title>
-  <!-- ==========================================================================
-       CRÉDITOS & AUTORIA DO CÓDIGO (DESIGN & DESENVOLVIMENTO)
-       Projeto: Super Teoria World: Autopoiese 16-Bit (PROTÓTIPO ACADÊMICO SNES)
-       Grupo de Pesquisa: Teoria do Direito (Certificado CNPq · PPGD UNISINOS)
-       Gerência do Grupo: Esdras Silva Sales Barbosa
-       Coordenação / Doutrina: Prof. Dr. Leonel Severo Rocha (cabelo preto, óculos pretos)
-       Design & Desenvolvimento: Fábio Wlademir (TI Suporte NOC / SOC · Graduando em Direito · Voluntário)
-       Links: https://fabiowlademir.github.io/ | https://teoriadodireito.github.io/ | https://teoriadodireito.github.io/livraria.html
-       Copyright: © 2026 / 2027 Todos os direitos reservados.
-       ========================================================================== -->
+  <link rel="canonical" href="https://teoriadodireito.github.io/game/super_teoria_world.html" />
+  <!--
+    Projeto: Super Teoria World: Autopoiese 16-Bit (Protótipo Acadêmico)
+    Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS
+    Coordenação Doutrinária: Prof. Dr. Leonel Severo Rocha
+    Gerente do Grupo: Esdras Silva Sales Barbosa
+    Design & Desenvolvimento: Fábio Wlademir (TI Suporte NOC/SOC · Graduando em Direito · Voluntário)
+    © 2026 / 2027 Todos os direitos reservados.
+  -->
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap');
-
     :root {
-      --snes-bg: #0b1021;
-      --snes-panel: #151e3a;
-      --snes-border: #eab856;
-      --snes-accent: #38bdf8;
-      --snes-ok: #4ade80;
-      --snes-warn: #f97316;
-      --snes-text: #f8fafc;
+      --bg: #0f1424;
+      --panel: #171f36;
+      --panel-2: #202b4a;
+      --border: #3a4d7a;
+      --text: #f3f6ff;
+      --muted: #b8c4e0;
+      --gold: #f9c74f;
+      --pink: #e83f6f;
+      --green: #2daa7e;
+      --blue: #2c7da0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: radial-gradient(circle at top, #1d2d5c, var(--snes-bg) 72%);
-      color: var(--snes-text);
+      background: radial-gradient(circle at top, #1d294d 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      overflow-x: hidden;
     }
 
-    .pixel-font { font-family: 'Press Start 2P', monospace; }
-
-    .shell {
-      width: 100%;
-      max-width: 1080px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Banner de Protótipo Acadêmico */
-    .proto-banner {
-      background: linear-gradient(90deg, #7c2d12, #b45309, #7c2d12);
-      border: 2px solid #fef08a;
-      border-radius: 10px;
+    .prototype-banner {
+      background: linear-gradient(90deg, var(--pink), #b52b54, var(--blue));
+      color: #fff;
+      text-align: center;
       padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .topbar {
+      max-width: 1120px;
+      width: 100%;
+      margin: 14px auto 0;
+      padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: #fffbeb;
-    }
-
-    .proto-badge {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.62rem;
-      background: #090d16;
-      color: #fef08a;
-      border: 1px solid #fef08a;
-      padding: 5px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    /* Header institucional */
-    .top-bar {
-      background: rgba(15, 23, 42, 0.92);
-      border: 2px solid var(--snes-border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
+    .brand img {
+      width: 50px;
+      height: 50px;
       object-fit: cover;
-      border: 2px solid var(--snes-border);
+      border-radius: 10px;
+      border: 2px solid var(--gold);
       background: #fff;
     }
 
-    .brand-title {
-      font-size: 0.76rem;
-      color: var(--snes-border);
-      line-height: 1.35;
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold);
+      line-height: 1.2;
     }
 
-    .brand-sub {
-      font-size: 0.75rem;
-      color: #cbd5e1;
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .toolbar-actions {
+    .menu-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
-    button.snes-btn {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.62rem;
-      padding: 9px 11px;
+    button, select, input {
+      font: inherit;
+    }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
       border-radius: 8px;
-      border: 2px solid #f8fafc;
-      background: linear-gradient(180deg, #2563eb, #1e3a8a);
-      color: #fff;
       cursor: pointer;
-      box-shadow: 0 3px 0 #090d16;
-      transition: transform 0.08s ease;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
-    button.snes-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #090d16; }
-    button.snes-btn.gold { background: linear-gradient(180deg, #f59e0b, #b45309); color: #090d16; border-color: #fef08a; }
-    button.snes-btn.green { background: linear-gradient(180deg, #16a34a, #14532d); color: #fff; border-color: #86efac; }
-    button.snes-btn.muted { background: #334155; color: #cbd5e1; }
+    .btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .btn.primary { background: var(--green); color: #081812; border-color: #5ee2b3; }
+    .btn.gold { background: var(--gold); color: #1b1505; border-color: #ffe299; }
 
-    /* Menu Principal / Modal de Menus & Créditos */
-    .menu-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 10, 22, 0.88);
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
-    }
-
-    .menu-overlay.open { display: flex; }
-
-    .menu-modal {
+    .wrap {
+      max-width: 1120px;
       width: 100%;
-      max-width: 820px;
-      background: #0f172a;
-      border: 3px solid var(--snes-border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      margin: 12px auto 24px;
+      padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      max-height: 92vh;
-      overflow-y: auto;
+      gap: 12px;
     }
 
-    .menu-tabs {
+    .tribute-box {
+      background: linear-gradient(135deg, rgba(232, 63, 111, 0.16), rgba(44, 125, 160, 0.22));
+      border: 1px solid rgba(249, 199, 79, 0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      border-bottom: 2px solid rgba(234, 184, 86, 0.35);
-      padding-bottom: 10px;
     }
 
-    .menu-tab-btn {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.6rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 2px solid #475569;
-      background: #1e293b;
-      color: #e2e8f0;
-      cursor: pointer;
-    }
+    .tribute-box strong { color: var(--gold); font-size: 1rem; }
+    .tribute-box span { color: var(--text); font-size: 0.9rem; }
 
-    .menu-tab-btn.active {
-      background: var(--snes-border);
-      color: #090d16;
-      border-color: #fef08a;
-    }
-
-    .menu-pane { display: none; flex-direction: column; gap: 12px; font-size: 0.88rem; color: #e2e8f0; }
-    .menu-pane.active { display: flex; }
-
-    /* Criador / Seletor rápido */
-    .setup-card {
-      background: var(--snes-panel);
-      border: 2px solid rgba(234, 184, 86, 0.6);
+    .controls-strip {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.72rem;
-      color: #fde68a;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 7px 9px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #0b1021;
-      color: #f8fafc;
-      font-size: 0.82rem;
-    }
-
-    /* HUD SNES */
-    .hud {
-      background: #090d16;
-      border: 3px solid var(--snes-border);
-      border-radius: 10px;
       padding: 10px 14px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
-    @media (max-width: 720px) {
-      .hud { grid-template-columns: repeat(2, 1fr); }
+    .controls-strip label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .hud-item span {
-      display: block;
-      font-size: 0.55rem;
-      color: #94a3b8;
-      margin-bottom: 4px;
+    .controls-strip select, .controls-strip input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
     }
 
-    .hud-item strong {
-      font-size: 0.76rem;
-      color: var(--snes-border);
-    }
-
-    /* Viewport Canvas + Scanlines */
-    .viewport {
+    .stage-box {
       position: relative;
-      width: 100%;
-      border: 4px solid var(--snes-border);
-      border-radius: 12px;
+      background: #080b14;
+      border: 3px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
-      background: #1b2a4a;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     canvas {
       display: block;
       width: 100%;
       height: auto;
-      image-rendering: pixelated;
+      aspect-ratio: 16 / 9;
+    }
+
+    .scanlines canvas {
+      filter: contrast(1.04);
     }
 
     .scanlines::after {
@@ -283,1085 +193,805 @@
         to bottom,
         rgba(0, 0, 0, 0) 0px,
         rgba(0, 0, 0, 0) 2px,
-        rgba(0, 0, 0, 0.22) 3px,
-        rgba(0, 0, 0, 0.22) 4px
+        rgba(0, 0, 0, 0.18) 3px,
+        rgba(0, 0, 0, 0.18) 4px
       );
     }
 
-    /* Controles de Abertura / Diálogo sobre o palco */
-    .stage-overlay-bar {
-      background: #0f172a;
-      border: 2px solid rgba(56, 189, 248, 0.55);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stage-overlay-bar.hidden { display: none; }
-
-    /* Caixa de diálogo / conceito */
-    .concept-banner {
-      background: #0f172a;
-      border-left: 5px solid var(--snes-ok);
-      border-radius: 8px;
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 10px 14px;
       font-size: 0.85rem;
-      color: #e2e8f0;
+    }
+
+    .hud div span { color: var(--muted); display: block; font-size: 0.74rem; text-transform: uppercase; }
+    .hud div strong { color: var(--gold); font-size: 1rem; }
+
+    .dialogue-panel {
+      background: var(--panel);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
     }
 
-    .concept-banner strong { color: var(--snes-border); }
-
-    /* Controles Touch para Mobile */
-    .touch-controls {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 0;
-      user-select: none;
-      touch-action: none;
-    }
-
-    @media (max-width: 900px), (pointer: coarse) {
-      .touch-controls { display: flex; }
-    }
-
-    .dpad, .action-pad { display: flex; gap: 8px; }
-
-    .touch-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      border: 2px solid var(--snes-border);
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.8rem;
+    .dialogue-left {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 12px;
+      flex: 1 1 520px;
     }
 
-    .touch-btn.jump { background: rgba(22, 163, 74, 0.85); }
-    .touch-btn.act { background: rgba(217, 119, 6, 0.9); color: #090d16; }
+    .dialogue-speaker { color: var(--gold); font-weight: 700; font-size: 0.92rem; }
+    .dialogue-text { color: var(--text); font-size: 0.95rem; line-height: 1.4; }
 
-    /* Resumo final */
-    .summary-box {
+    .touch-pad {
       display: none;
-      background: var(--snes-panel);
-      border: 2px solid var(--snes-border);
-      border-radius: 12px;
-      padding: 16px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .summary-box.open { display: block; }
-    .summary-box h2 { font-size: 0.9rem; color: var(--snes-border); margin-bottom: 8px; }
-    .summary-box ul { margin: 8px 0 12px 18px; font-size: 0.86rem; color: #e2e8f0; }
+    @media (max-width: 820px) {
+      .touch-pad { display: flex; }
+    }
+
+    .touch-group { display: flex; gap: 8px; }
+    .touch-btn {
+      width: 58px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 16, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      max-width: 680px;
+      width: 100%;
+      background: var(--panel);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h2 { color: var(--gold); font-size: 1.2rem; }
+    .modal p, .modal li { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .modal ul { padding-left: 18px; }
 
     footer {
-      width: 100%;
-      max-width: 1080px;
-      margin: 8px 0 20px;
-      padding: 14px;
-      background: rgba(9, 13, 22, 0.9);
-      border-top: 2px solid rgba(234, 184, 86, 0.45);
-      border-radius: 10px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      text-align: center;
-      line-height: 1.6;
+      margin-top: auto;
+      background: #0b101d;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
-    footer a { color: var(--snes-border); text-decoration: none; margin: 0 6px; }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Banner de Protótipo Acadêmico -->
-    <div class="proto-banner" role="status">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="proto-badge">PROTÓTIPO ACADÊMICO</span>
-        <span>Versão experimental em desenvolvimento para o Grupo de Estudos Teoria do Direito (CNPq · PPGD UNISINOS).</span>
-      </div>
-      <button id="btnOpenMenuTop" class="snes-btn gold" type="button">MENUS / CRÉDITOS</button>
-    </div>
-
-    <!-- Header institucional -->
-    <header class="top-bar">
-      <div class="brand">
-        <img
-          id="groupLogo"
-          src="https://teoriadodireito.github.io/logo.jpg"
-          alt="Logo Teoria do Direito"
-          class="brand-logo"
-        />
-        <div>
-          <div class="brand-title pixel-font">SUPER TEORIA WORLD (PROTÓTIPO)</div>
-          <div class="brand-sub">Autopoiese 16-Bit · CNPq / PPGD UNISINOS · Gerente: Esdras Silva Sales Barbosa</div>
-        </div>
-      </div>
-      <div class="toolbar-actions">
-        <button id="btnMenuHud" class="snes-btn gold" type="button">MENUS</button>
-        <button id="btnReplayIntro" class="snes-btn" type="button">REVER ABERTURA</button>
-        <button id="btnReplayDialogue" class="snes-btn" type="button">DIÁLOGO 3-VIAS</button>
-        <button id="btnScanlines" class="snes-btn" type="button">SCANLINES: ON</button>
-        <button id="btnMute" class="snes-btn" type="button">SFX: ON</button>
-        <button id="btnRestart" class="snes-btn green" type="button">REINICIAR</button>
-      </div>
-    </header>
-
-    <!-- Personalização do Pesquisador -->
-    <section id="customizeSection" class="setup-card" aria-label="Configuração do personagem">
-      <div class="field">
-        <label for="playerName">Pesquisador(a) / Orientando(a)</label>
-        <input id="playerName" type="text" value="Pesquisador(a) IC" maxlength="22" />
-      </div>
-      <div class="field">
-        <label for="playerRole">Titulação / Vínculo</label>
-        <select id="playerRole">
-          <option value="Graduação / IC">Graduação / IC</option>
-          <option value="Mestrado">Mestrado</option>
-          <option value="Doutorado">Doutorado</option>
-          <option value="Pós-Doc">Pós-Doc</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="playerHair">Cabelo</label>
-        <select id="playerHair">
-          <option value="#0b0f19">Preto</option>
-          <option value="#4b2c20">Castanho</option>
-          <option value="#d49a35">Dourado</option>
-          <option value="#cbd5e1">Grisalho</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="playerGlasses">Óculos</label>
-        <select id="playerGlasses">
-          <option value="round">Redondo</option>
-          <option value="black">Preto Reto</option>
-          <option value="none">Sem Óculos</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="playerOutfit">Vestimenta</label>
-        <select id="playerOutfit">
-          <option value="toga">Toga Jurídica</option>
-          <option value="blazer">Blazer UNISINOS</option>
-          <option value="hoodie">Moletom IC</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- HUD SNES -->
-    <section class="hud" aria-label="Indicadores do jogo">
-      <div class="hud-item"><span>MODO</span><strong id="hudMode">ABERTURA SNES</strong></div>
-      <div class="hud-item"><span>CONCEITOS</span><strong id="hudCoins">0 / 6</strong></div>
-      <div class="hud-item"><span>VIDAS</span><strong id="hudLives">♥♥♥</strong></div>
-      <div class="hud-item"><span>AUTONOMIA</span><strong id="hudAutonomy">70%</strong></div>
-      <div class="hud-item"><span>TEMPO</span><strong id="hudTime">240</strong></div>
-    </section>
-
-    <!-- Viewport Canvas -->
-    <div id="viewport" class="viewport scanlines">
-      <canvas id="gameCanvas" width="960" height="440"></canvas>
-    </div>
-
-    <!-- Barra contextual de Abertura / Diálogo -->
-    <div id="stageOverlayBar" class="stage-overlay-bar">
-      <div id="stageOverlayLabel" style="font-size:0.84rem;color:#bae6fd;">
-        <strong>Abertura SNES:</strong> Prof. Dr. Leonel Severo Rocha apresenta a era 16-bit e sua relação com a Teoria do Direito.
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="btnAdvanceScene" class="snes-btn gold" type="button">AVANÇAR BALÃO (ENTER)</button>
-        <button id="btnSkipScene" class="snes-btn green" type="button">PULAR / JOGAR</button>
-      </div>
-    </div>
-
-    <!-- Banner de Conceito / Mentor -->
-    <div class="concept-banner" id="conceptBanner">
-      <div>
-        <strong>Mentor Prof. Dr. Leonel Severo Rocha</strong> (cabelo preto, óculos pretos):
-        Use <kbd>Setas/WASD</kbd> para mover, <kbd>Espaço/Z</kbd> para pular e <kbd>X/Enter</kbd> para lançar <strong>Argumento Sistêmico</strong>.
-      </div>
-      <div id="checkpointStatus">Guardiões: 0/4</div>
-    </div>
-
-    <!-- Controles Touch -->
-    <div class="touch-controls" aria-label="Controles móveis">
-      <div class="dpad">
-        <button class="touch-btn" data-key="ArrowLeft" type="button">◀</button>
-        <button class="touch-btn" data-key="ArrowRight" type="button">▶</button>
-      </div>
-      <div class="action-pad">
-        <button class="touch-btn act" data-key="KeyX" type="button">ARG</button>
-        <button class="touch-btn jump" data-key="Space" type="button">PUL</button>
-      </div>
-    </div>
-
-    <!-- Resumo Final -->
-    <section id="summaryBox" class="summary-box">
-      <h2 class="pixel-font">RESUMO DO SEMINÁRIO — SUPER TEORIA WORLD (PROTÓTIPO)</h2>
-      <p id="summaryLead"></p>
-      <ul id="collectedList"></ul>
-      <button id="btnPlayAgain" class="snes-btn gold" type="button">JOGAR NOVAMENTE</button>
-    </section>
+  <div class="prototype-banner">
+    PROTÓTIPO ACADÊMICO · Versão experimental para o Grupo de Estudos Teoria do Direito (CNPq · PPGD UNISINOS)
   </div>
 
-  <!-- Modal Completo de Menus, Abertura, Personalização & Créditos -->
-  <div id="menuOverlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Menus do Protótipo">
-    <div class="menu-modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <h2 class="pixel-font" style="font-size:0.82rem;color:var(--snes-border);">MENUS · SUPER TEORIA WORLD (PROTÓTIPO)</h2>
-        <button id="btnCloseMenu" class="snes-btn muted" type="button">FECHAR [ESC]</button>
+  <header class="topbar">
+    <div class="brand">
+      <img
+        id="groupLogo"
+        src="https://teoriadodireito.github.io/logo.jpg"
+        alt="Logo Teoria do Direito"
+        onerror="this.replaceWith(createFallbackLogo())"
+      />
+      <div>
+        <h1>SUPER TEORIA WORLD (PROTÓTIPO)</h1>
+        <p>Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS</p>
       </div>
+    </div>
+    <div class="menu-bar">
+      <button class="btn primary" id="btnStart">Iniciar Jogo</button>
+      <button class="btn gold" id="btnIntro">Abertura SNES</button>
+      <button class="btn" id="btnDialogue">Diálogo 3-Vias</button>
+      <button class="btn" id="btnMenu">Menus</button>
+      <button class="btn" id="btnScanlines">Scanlines: ON</button>
+      <button class="btn" id="btnSfx">SFX: ON</button>
+    </div>
+  </header>
 
-      <div class="menu-tabs" role="tablist">
-        <button class="menu-tab-btn active" data-tab="tabStart" type="button">Iniciar Jogo</button>
-        <button class="menu-tab-btn" data-tab="tabIntro" type="button">Rever Abertura SNES</button>
-        <button class="menu-tab-btn" data-tab="tabCustom" type="button">Personalizar Pesquisador</button>
-        <button class="menu-tab-btn" data-tab="tabCredits" type="button">Controles &amp; Créditos</button>
+  <main class="wrap">
+    <section class="tribute-box" aria-label="Homenagem ao grupo">
+      <div>
+        <strong>Homenagem ao Grupo &amp; ao Prof. Dr. Leonel Severo Rocha</strong>
+        <div>Autopoiese 16-Bit · CNPq / PPGD UNISINOS · Gerente: Esdras Silva Sales Barbosa</div>
       </div>
+      <div style="font-size: 0.82rem; color: var(--muted);">
+        Setas/WASD: mover · Espaço/Z: pular · X/Enter: Argumento · ESC: menus
+      </div>
+    </section>
 
-      <div id="tabStart" class="menu-pane active">
-        <p><strong>Aviso de Protótipo Acadêmico:</strong> Este jogo é um protótipo interativo em HTML5 Canvas (16-bit SNES style) criado para o Grupo de Estudos Teoria do Direito (CNPq · PPGD UNISINOS).</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-          <button id="menuStartPlay" class="snes-btn green" type="button">INICIAR JOGO (FASE 1-1)</button>
-          <button id="menuStartDialogue" class="snes-btn gold" type="button">INICIAR COM DIÁLOGO 3-VIAS</button>
-          <button id="menuWatchIntro" class="snes-btn" type="button">REVER ABERTURA SNES</button>
+    <section class="controls-strip" aria-label="Personalização do pesquisador">
+      <label>Aluno/IC:
+        <input id="playerName" type="text" value="Pesquisador(a)" maxlength="18" />
+      </label>
+      <label>Vínculo:
+        <select id="playerRole">
+          <option value="IC (Graduação)">IC (Graduação)</option>
+          <option value="Mestrando(a)">Mestrando(a)</option>
+          <option value="Doutorando(a)">Doutorando(a)</option>
+        </select>
+      </label>
+      <label>Pele:
+        <select id="playerSkin">
+          <option value="#f1c27d">Clara</option>
+          <option value="#d69e66">Morena</option>
+          <option value="#6b442a">Negra</option>
+          <option value="#3d2618">Retinta</option>
+        </select>
+      </label>
+      <label>Vestimenta:
+        <select id="playerOutfit">
+          <option value="#2c7da0">Blazer UNISINOS</option>
+          <option value="#1f2937">Toga Jurídica</option>
+          <option value="#2daa7e">Moletom IC</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="stage-box scanlines" id="stageBox">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+    </section>
+
+    <section class="hud" aria-label="Indicadores do jogo">
+      <div><span>Modo</span><strong id="hudMode">ABERTURA SNES</strong></div>
+      <div><span>Conceitos</span><strong id="hudConcepts">0 / 4</strong></div>
+      <div><span>Guardiões</span><strong id="hudGuardians">0 / 4</strong></div>
+      <div><span>Autonomia</span><strong id="hudAutonomy">75%</strong></div>
+      <div><span>Áudio / Balão</span><strong id="hudAuthorCallout">Pronto</strong></div>
+    </section>
+
+    <section class="dialogue-panel" aria-live="polite">
+      <div class="dialogue-left">
+        <canvas id="portraitCanvas" width="64" height="64" style="width:64px;height:64px;border-radius:8px;border:1px solid var(--border);background:#0c1222;"></canvas>
+        <div>
+          <div class="dialogue-speaker" id="dialogueSpeaker">Prof. Dr. Leonel Severo Rocha</div>
+          <div class="dialogue-text" id="dialogueText">Clique em "Abertura SNES" ou "Iniciar Jogo" para começar o protótipo.</div>
         </div>
       </div>
-
-      <div id="tabIntro" class="menu-pane">
-        <p>A abertura recria a estética do Super Nintendo (16-bit sprites, paralaxe, paleta vibrante, scanlines e chiptune SFX) com o <strong>Prof. Dr. Leonel Severo Rocha</strong> explicando a nostalgia 16-bit e a autopoiese jurídica.</p>
-        <button id="menuPlayIntroBtn" class="snes-btn gold" type="button">EXECUTAR ABERTURA AGORA</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn gold" id="btnNextLine">Próximo Balão</button>
+        <button class="btn" id="btnPlayNow">Jogar</button>
       </div>
+    </section>
 
-      <div id="tabCustom" class="menu-pane">
-        <p>Ajuste o nome, vínculo, cabelo, óculos e vestimenta do boneco articulado (cabeça, tronco, braços, mãos, pernas e botas) diretamente na barra de configuração acima da tela.</p>
-        <button id="menuFocusCustom" class="snes-btn" type="button">IR PARA O CRIADOR</button>
+    <section class="touch-pad" aria-label="Controles de toque">
+      <div class="touch-group">
+        <button class="touch-btn" id="touchLeft">◀</button>
+        <button class="touch-btn" id="touchRight">▶</button>
       </div>
+      <div class="touch-group">
+        <button class="touch-btn" id="touchJump">PUL</button>
+        <button class="touch-btn" id="touchArg">ARG</button>
+      </div>
+    </section>
+  </main>
 
-      <div id="tabCredits" class="menu-pane">
-        <p><strong>Controles:</strong> Setas / WASD (andar), Espaço / Z (pular), X / Enter (lançar Argumento Sistêmico), ESC (menus).</p>
-        <p><strong>Coordenação Doutrinária:</strong> Prof. Dr. Leonel Severo Rocha (cabelo preto e óculos pretos).</p>
-        <p><strong>Gerência do Grupo:</strong> Esdras Silva Sales Barbosa.</p>
-        <p><strong>Design &amp; Desenvolvimento:</strong> Fábio Wlademir (Profissional de TI Suporte NOC / SOC, graduando em Direito, ex-aluno da disciplina Teoria do Direito e voluntário do Grupo de Pesquisas).</p>
-        <p><strong>Links:</strong> <a href="https://fabiowlademir.github.io/" target="_blank" rel="noopener">Portfólio</a> · <a href="https://teoriadodireito.github.io/" target="_blank" rel="noopener">Portal Teoria do Direito</a> · <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener">Livraria</a></p>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="modalTitle">Menus &amp; Créditos — Protótipo</h2>
+        <button class="btn" id="btnCloseModal">Fechar [ESC]</button>
       </div>
+      <div id="modalBody"></div>
     </div>
   </div>
 
   <footer>
-    <div>
-      <strong>[PROTÓTIPO ACADÊMICO] Teoria do Direito</strong> · Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS<br />
-      Design &amp; Desenvolvimento: <strong>Fábio Wlademir</strong> · © 2026 / 2027 Todos os direitos reservados.
-    </div>
-    <div style="margin-top:6px;">
-      <a href="https://fabiowlademir.github.io/" target="_blank" rel="noopener">Portfólio Fábio Wlademir</a> ·
-      <a href="https://teoriadodireito.github.io/" target="_blank" rel="noopener">teoriadodireito.github.io</a> ·
-      <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener">Livraria do Grupo</a>
+    <div class="footer-inner">
+      <div>
+        <strong>Teoria do Direito</strong> · Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS<br />
+        Design &amp; Desenvolvimento: <strong>Fábio Wlademir</strong> · © 2026 / 2027 Todos os direitos reservados.
+      </div>
+      <div>
+        <a href="https://teoriadodireito.github.io/" target="_blank" rel="noopener">Portal</a> ·
+        <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener">Livraria</a> ·
+        <a href="https://fabiowlademir.github.io/" target="_blank" rel="noopener">Portfólio Fábio Wlademir</a> ·
+        <a href="https://www.linkedin.com/in/fabiowlademir/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    (function () {
-      'use strict';
+    function createFallbackLogo() {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", "50");
+      svg.setAttribute("height", "50");
+      svg.setAttribute("viewBox", "0 0 50 50");
+      svg.innerHTML = '<rect width="50" height="50" rx="10" fill="#171f36"/><text x="25" y="33" text-anchor="middle" fill="#f9c74f" font-size="24" font-weight="700">§</text>';
+      return svg;
+    }
 
-      // Fallback SVG para o logo caso https://teoriadodireito.github.io/logo.jpg falhe
-      const logoImg = document.getElementById('groupLogo');
-      logoImg.addEventListener('error', () => {
-        const svg = encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="10" fill="#0f1e36"/>
-            <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#eab856" stroke-width="3"/>
-            <text x="32" y="42" text-anchor="middle" fill="#eab856" font-family="monospace" font-size="26" font-weight="bold">TD</text>
-          </svg>`
-        );
-        logoImg.src = `data:image/svg+xml,${svg}`;
-      });
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const portraitCanvas = document.getElementById("portraitCanvas");
+    const pctx = portraitCanvas.getContext("2d");
 
-      // Web Audio API retrô opcional (narração/blip + SFX)
-      let muted = false;
-      let audioCtx = null;
-      function playSfx(type) {
-        if (muted) return;
-        try {
-          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          const now = audioCtx.currentTime;
+    const state = {
+      mode: "intro", // intro | dialogue | play
+      scanlines: true,
+      sfx: true,
+      tick: 0,
+      introStep: 0,
+      dialogueIdx: 0,
+      cameraX: 0,
+      autonomy: 75,
+      scoreConcepts: 0,
+      defeatedGuardians: 0,
+      callout: { text: "", speaker: "", timer: 0 },
+      keys: {}
+    };
 
-          if (type === 'jump') {
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(240, now);
-            osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-            osc.start(now); osc.stop(now + 0.15);
-          } else if (type === 'coin') {
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(987, now);
-            osc.frequency.setValueAtTime(1318, now + 0.07);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-            osc.start(now); osc.stop(now + 0.2);
-          } else if (type === 'blip') {
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(520, now);
-            gain.gain.setValueAtTime(0.04, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-            osc.start(now); osc.stop(now + 0.05);
-          } else if (type === 'hit') {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(340, now);
-            osc.frequency.exponentialRampToValueAtTime(90, now + 0.22);
-            gain.gain.setValueAtTime(0.1, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
-            osc.start(now); osc.stop(now + 0.23);
-          } else if (type === 'win') {
-            osc.type = 'triangle';
-            [523, 659, 784, 1046].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.11));
-            gain.gain.setValueAtTime(0.12, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-            osc.start(now); osc.stop(now + 0.55);
-          }
-        } catch (_) {}
-      }
-
-      const canvas = document.getElementById('gameCanvas');
-      const ctx = canvas.getContext('2d');
-      const WORLD_WIDTH = 3400;
-      const GROUND_Y = 376;
-
-      const CONCEPTS = [
-        'Teoria do Direito: Introdução Sistêmica (Rocha & Costa)',
-        'Autopoiese: Fechamento Operacional do Sistema Jurídico',
-        'Acoplamento Estrutural: Constituição como Filtro',
-        'Grundnorm: Validade Formal Escalonada (Kelsen)',
-        'Integridade & Princípios como Trunfos (Dworkin)',
-        'Antinomias & Coerência do Ordenamento (Bobbio)'
-      ];
-
-      const INTRO_SLIDES = [
-        {
-          speaker: 'Prof. Dr. Leonel Severo Rocha',
-          lines: [
-            'Nos anos 90, o SNES encantava com sprites 16-bit,',
-            'camadas de paralaxe, paletas ricas e trilhas chiptune.',
-            'Este PROTÓTIPO traduz essa memória em Teoria do Direito!'
-          ]
-        },
-        {
-          speaker: 'Prof. Dr. Leonel Severo Rocha',
-          lines: [
-            'Assim como o console separava vídeo, áudio e CPU,',
-            'o sistema jurídico preserva seu fechamento operacional',
-            'enquanto dialoga com Kelsen, Bobbio, Dworkin e Luhmann.'
-          ]
+    const audio = {
+      ctx: null,
+      ensure() {
+        if (!state.sfx) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
         }
-      ];
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+        return this.ctx;
+      },
+      tone(freq, dur = 0.12, type = "square", gainVal = 0.06, delay = 0) {
+        const ac = this.ensure();
+        if (!ac) return;
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      },
+      authorSpawn(key) {
+        const chords = {
+          kelsen: [523, 659],
+          bobbio: [440, 554],
+          dworkin: [587, 784],
+          luhmann: [392, 587, 784]
+        };
+        (chords[key] || [480, 600]).forEach((f, i) => this.tone(f, 0.13, "triangle", 0.07, i * 0.07));
+      },
+      jump() { this.tone(280, 0.09, "square", 0.05); this.tone(520, 0.11, "square", 0.05, 0.05); },
+      arg() { this.tone(740, 0.08, "sawtooth", 0.05); this.tone(980, 0.1, "triangle", 0.06, 0.05); }
+    };
 
-      function getDialogueScript() {
-        const studentName = document.getElementById('playerName').value.trim() || 'Orientando(a)';
-        const studentRole = document.getElementById('playerRole').value;
-        return [
-          {
-            speaker: 'Prof. Leonel (cabelo preto, óculos pretos)',
-            target: 'leonel',
-            lines: [
-              `Esdras, apresente ao nosso ${studentRole} (${studentName})`,
-              'o desafio da fase 1-1: defender a autopoiese do Direito',
-              'sem perder a abertura cognitiva na UNISINOS.'
-            ]
-          },
-          {
-            speaker: 'Esdras Silva Sales Barbosa (Gerente)',
-            target: 'esdras',
-            lines: [
-              `Bem-vindo(a), ${studentName}! Colete os blocos "?"`,
-              'e use X/Enter para lançar argumentos contra Kelsen,',
-              'Bobbio, Dworkin e Luhmann sem cair no abismo.'
-            ]
-          },
-          {
-            speaker: `${studentName} (${studentRole})`,
-            target: 'player',
-            lines: [
-              'Entendido, Professor e Esdras! Vou registrar cada',
-              'conceito no seminário e manter a coerência normativa',
-              'até a bandeira do PPGD UNISINOS.'
-            ]
-          }
-        ];
+    const player = {
+      x: 120, y: 360, vx: 0, vy: 0, w: 34, h: 64,
+      onGround: false, facing: 1, walkPhase: 0,
+      name: "Pesquisador(a)", role: "IC (Graduação)", skin: "#f1c27d", outfit: "#2c7da0"
+    };
+
+    const esdras = {
+      name: "Esdras Silva Sales Barbosa",
+      role: "Gerente do Grupo",
+      skin: "#3b2316",
+      hair: "#111318",
+      outfit: "#2daa7e"
+    };
+
+    const leonel = {
+      name: "Prof. Dr. Leonel Severo Rocha",
+      role: "Coordenador / Autor",
+      skin: "#e3b587",
+      hair: "#101216",
+      glasses: "#101216",
+      outfit: "#1f2937"
+    };
+
+    const introLines = [
+      { speaker: leonel.name, char: "leonel", text: "Nos anos 90, os games do SNES uniam cor, som e ritmo. Aqui, testamos a autopoiese do Direito em 16-bit." },
+      { speaker: esdras.name, char: "esdras", text: "Como gerente do grupo, organizei as fases para orientandos, mestres, doutores e IC debaterem sem travar." },
+      { speaker: "Prototipo", char: "player", text: "Este é um PROTÓTIPO acadêmico: pule nos blocos de conceitos e lance Argumentos Sistêmicos." }
+    ];
+
+    const dialogue3Way = [
+      { speaker: leonel.name, char: "leonel", text: "Esdras, como o nosso orientando deve ler o acoplamento estrutural sem dissolver o código Direito/Não-Direito?" },
+      { speaker: esdras.name, char: "esdras", text: "Começando pela base: identificar a norma (Kelsen), a coerência do ordenamento (Bobbio) e o caso difícil (Dworkin)." },
+      { speaker: "Orientando / IC", char: "player", text: "Entendido! E com Luhmann e a Introdução Sistêmica, observo como o sistema reage ao ambiente." }
+    ];
+
+    const concepts = [
+      { x: 360, y: 275, label: "Autopoiese", got: false },
+      { x: 860, y: 250, label: "Ordenamento", got: false },
+      { x: 1420, y: 245, label: "Integridade", got: false },
+      { x: 1980, y: 260, label: "Acoplamento", got: false }
+    ];
+
+    const guardians = [
+      {
+        key: "kelsen", name: "Kelsen", x: 640, y: 360, color: "#60a5fa", hair: "#cbd5e1",
+        spawned: false, defeated: false,
+        roleText: "Atuação: exige hierarquia normativa e separa ser de dever-ser."
+      },
+      {
+        key: "bobbio", name: "Bobbio", x: 1180, y: 360, color: "#34d399", hair: "#94a3b8",
+        spawned: false, defeated: false,
+        roleText: "Atuação: testa unidade, coerência e resolução de antinomias."
+      },
+      {
+        key: "dworkin", name: "Dworkin", x: 1720, y: 360, color: "#f472b6", hair: "#475569",
+        spawned: false, defeated: false,
+        roleText: "Atuação: cobra princípios e integridade nos hard cases."
+      },
+      {
+        key: "luhmann", name: "Luhmann", x: 2240, y: 360, color: "#fbbf24", hair: "#64748b",
+        spawned: false, defeated: false,
+        roleText: "Atuação: impõe fechamento operacional e abertura cognitiva."
+      }
+    ];
+
+    const projectiles = [];
+    const groundY = 424;
+
+    function drawArticulatedCharacter(c, x, y, opts) {
+      const {
+        skin = "#e3b587",
+        hair = "#121212",
+        outfit = "#2c7da0",
+        glasses = null,
+        walk = 0,
+        facing = 1,
+        scale = 1,
+        label = null
+      } = opts;
+
+      c.save();
+      c.translate(x, y);
+      c.scale(scale * facing, scale);
+
+      const swing = Math.sin(walk) * 7;
+
+      // Pernas e botas
+      c.fillStyle = "#1e293b";
+      c.fillRect(-10, 32 + swing * 0.4, 7, 18);
+      c.fillRect(3, 32 - swing * 0.4, 7, 18);
+      c.fillStyle = "#0f172a";
+      c.fillRect(-12, 48 + swing * 0.4, 10, 6);
+      c.fillRect(2, 48 - swing * 0.4, 10, 6);
+
+      // Tronco
+      c.fillStyle = outfit;
+      c.fillRect(-13, 10, 26, 24);
+
+      // Braço traseiro + mão
+      c.fillStyle = outfit;
+      c.fillRect(-18, 12 - swing * 0.5, 6, 15);
+      c.fillStyle = skin;
+      c.fillRect(-19, 26 - swing * 0.5, 7, 6);
+
+      // Cabeça
+      c.fillStyle = skin;
+      c.fillRect(-12, -16, 24, 25);
+
+      // Cabelo
+      c.fillStyle = hair;
+      c.fillRect(-13, -22, 26, 9);
+      c.fillRect(-13, -15, 4, 9);
+
+      // Olhos / Óculos
+      if (glasses) {
+        c.fillStyle = glasses;
+        c.fillRect(-8, -9, 10, 6);
+        c.fillRect(4, -9, 9, 6);
+        c.fillRect(-1, -7, 6, 2);
+      } else {
+        c.fillStyle = "#0f172a";
+        c.fillRect(-5, -8, 3, 4);
+        c.fillRect(6, -8, 3, 4);
       }
 
-      const state = {
-        mode: 'intro', // 'intro' | 'dialogue' | 'play'
-        introIndex: 0,
-        dialogueIndex: 0,
-        animTick: 0,
-        keys: {},
-        cameraX: 0,
-        lives: 3,
-        autonomy: 70,
-        time: 240,
-        finished: false,
-        collected: [],
-        defeatedGuardians: new Set(),
-        message: 'Fase 1-1: Atravesse os blocos `?` e enfrente os 4 guardiões teóricos.',
-        projectiles: [],
-        particles: []
-      };
+      // Braço frontal + mão
+      c.fillStyle = outfit;
+      c.fillRect(12, 12 + swing * 0.5, 6, 15);
+      c.fillStyle = skin;
+      c.fillRect(12, 26 + swing * 0.5, 7, 6);
 
-      const player = {
-        x: 70, y: GROUND_Y - 52, w: 34, h: 52,
-        vx: 0, vy: 0, grounded: false, facing: 1, invuln: 0
-      };
+      c.restore();
 
-      // Plataformas (deixando abismos de "Corrupção Sistêmica")
-      const platforms = [
-        { x: 0, y: GROUND_Y, w: 620, h: 80 },
-        { x: 740, y: GROUND_Y, w: 580, h: 80 },
-        { x: 1460, y: GROUND_Y, w: 660, h: 80 },
-        { x: 2260, y: GROUND_Y, w: 640, h: 80 },
-        { x: 3020, y: GROUND_Y, w: 380, h: 80 },
-        { x: 270, y: 275, w: 120, h: 20 },
-        { x: 860, y: 255, w: 140, h: 20 },
-        { x: 1620, y: 245, w: 140, h: 20 },
-        { x: 2420, y: 265, w: 140, h: 20 }
-      ];
+      if (label) {
+        c.save();
+        c.font = "bold 11px Segoe UI, sans-serif";
+        c.textAlign = "center";
+        c.fillStyle = "#fff";
+        c.fillText(label, x, y - 34 * scale);
+        c.restore();
+      }
+    }
 
-      let blocks = [];
-      let guardians = [];
-      const flag = { x: 3290, y: GROUND_Y - 120, w: 16, h: 120 };
+    function drawSpeechBubble(c, x, y, title, body, accent = "#f9c74f") {
+      const w = 290;
+      const h = 62;
+      const bx = Math.max(14, Math.min(canvas.width - w - 14, x - w / 2));
+      const by = Math.max(14, y - h - 18);
 
-      function syncOverlayBar() {
-        const bar = document.getElementById('stageOverlayBar');
-        const label = document.getElementById('stageOverlayLabel');
-        const advBtn = document.getElementById('btnAdvanceScene');
-        if (state.mode === 'intro') {
-          bar.classList.remove('hidden');
-          label.innerHTML = `<strong>Abertura SNES (${state.introIndex + 1}/${INTRO_SLIDES.length}):</strong> Prof. Dr. Leonel Severo Rocha fala sobre a era 16-bit e o protótipo.`;
-          advBtn.textContent = 'PRÓXIMO BALÃO (ENTER)';
-        } else if (state.mode === 'dialogue') {
-          const script = getDialogueScript();
-          bar.classList.remove('hidden');
-          label.innerHTML = `<strong>Diálogo 3-Vias (${state.dialogueIndex + 1}/${script.length}):</strong> Prof. Leonel, Esdras e Orientando(a).`;
-          advBtn.textContent = state.dialogueIndex < script.length - 1 ? 'PRÓXIMA FALA (ENTER)' : 'COMEÇAR FASE 1-1';
+      c.save();
+      c.fillStyle = "rgba(15, 20, 36, 0.95)";
+      c.strokeStyle = accent;
+      c.lineWidth = 2;
+      c.beginPath();
+      c.roundRect(bx, by, w, h, 8);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = accent;
+      c.font = "bold 12px Segoe UI, sans-serif";
+      c.fillText(title, bx + 10, by + 19);
+
+      c.fillStyle = "#f3f6ff";
+      c.font = "11px Segoe UI, sans-serif";
+      const words = body.split(" ");
+      let line = "";
+      let ly = by + 36;
+      for (const word of words) {
+        const test = line ? line + " " + word : word;
+        if (c.measureText(test).width > w - 20) {
+          c.fillText(line, bx + 10, ly);
+          line = word;
+          ly += 15;
         } else {
-          bar.classList.add('hidden');
+          line = test;
         }
       }
+      if (line) c.fillText(line, bx + 10, ly);
+      c.restore();
+    }
 
-      function startIntro() {
-        state.mode = 'intro';
-        state.introIndex = 0;
-        playSfx('blip');
-        syncOverlayBar();
-        updateHud();
-      }
-
-      function startDialogue() {
-        state.mode = 'dialogue';
-        state.dialogueIndex = 0;
-        state.cameraX = 0;
-        playSfx('blip');
-        syncOverlayBar();
-        updateHud();
-      }
-
-      function startGameplay() {
-        state.mode = 'play';
-        syncOverlayBar();
-        updateHud();
-      }
-
-      function advanceScene() {
-        if (state.mode === 'intro') {
-          if (state.introIndex < INTRO_SLIDES.length - 1) {
-            state.introIndex += 1;
-            playSfx('blip');
-            syncOverlayBar();
-          } else {
-            startDialogue();
-          }
-        } else if (state.mode === 'dialogue') {
-          const script = getDialogueScript();
-          if (state.dialogueIndex < script.length - 1) {
-            state.dialogueIndex += 1;
-            playSfx('blip');
-            syncOverlayBar();
-          } else {
-            startGameplay();
-          }
-        }
-      }
-
-      function resetLevel(keepMode) {
-        player.x = 70; player.y = GROUND_Y - player.h; player.vx = 0; player.vy = 0; player.invuln = 0;
-        state.cameraX = 0; state.lives = 3; state.autonomy = 70; state.time = 240;
-        state.finished = false; state.collected = []; state.defeatedGuardians.clear();
-        state.projectiles = []; state.particles = [];
-        document.getElementById('summaryBox').classList.remove('open');
-
-        blocks = CONCEPTS.map((title, idx) => ({
-          x: 220 + idx * 460 + (idx % 2 ? 70 : 0),
-          y: idx % 2 === 0 ? 228 : 196,
-          w: 36, h: 36,
-          hit: false,
-          concept: title
-        }));
-
-        guardians = [
-          { id: 'Kelsen', x: 520, y: GROUND_Y - 48, w: 38, h: 48, minX: 430, maxX: 600, vx: 1.3, hp: 1, color: '#3b82f6', note: 'Validade & Hierarquia' },
-          { id: 'Bobbio', x: 1180, y: GROUND_Y - 48, w: 38, h: 48, minX: 1060, maxX: 1290, vx: 1.5, hp: 1, color: '#14b8a6', note: 'Antinomias & Coerência' },
-          { id: 'Dworkin', x: 1960, y: GROUND_Y - 48, w: 38, h: 48, minX: 1830, maxX: 2090, vx: 1.6, hp: 1, color: '#a855f7', note: 'Integridade & Princípios' },
-          { id: 'Luhmann', x: 2740, y: GROUND_Y - 48, w: 38, h: 48, minX: 2590, maxX: 2870, vx: 1.8, hp: 2, color: '#f59e0b', note: 'Autopoiese & Acoplamento' }
-        ];
-
-        if (!keepMode) state.mode = 'play';
-        syncOverlayBar();
-        updateHud();
-      }
-
-      function updateHud() {
-        const modeLabel = state.mode === 'intro' ? 'ABERTURA SNES' : state.mode === 'dialogue' ? 'DIÁLOGO 3-VIAS' : 'FASE 1-1';
-        document.getElementById('hudMode').textContent = modeLabel;
-        document.getElementById('hudCoins').textContent = `${state.collected.length} / ${blocks.length}`;
-        document.getElementById('hudLives').textContent = '♥'.repeat(Math.max(0, state.lives)) || '0';
-        document.getElementById('hudAutonomy').textContent = `${Math.max(0, Math.min(100, state.autonomy))}%`;
-        document.getElementById('hudTime').textContent = Math.max(0, Math.ceil(state.time));
-        document.getElementById('checkpointStatus').textContent = `Guardiões: ${state.defeatedGuardians.size}/4`;
-      }
-
-      function spawnParticles(x, y, color) {
-        for (let i = 0; i < 10; i++) {
-          state.particles.push({
-            x, y,
-            vx: (Math.random() - 0.5) * 6,
-            vy: (Math.random() - 0.8) * 6,
-            life: 24,
-            color
-          });
-        }
-      }
-
-      function fireArgument() {
-        if (state.mode !== 'play' || state.finished) return;
-        if (state.projectiles.length >= 4) return;
-        state.projectiles.push({
-          x: player.x + (player.facing === 1 ? player.w : -14),
-          y: player.y + 22,
-          w: 16, h: 10,
-          vx: player.facing * 8.5,
-          life: 65
+    function renderPortrait(charKey) {
+      pctx.clearRect(0, 0, 64, 64);
+      if (charKey === "leonel") {
+        drawArticulatedCharacter(pctx, 32, 34, { ...leonel, scale: 1.15 });
+      } else if (charKey === "esdras") {
+        drawArticulatedCharacter(pctx, 32, 34, { ...esdras, scale: 1.15 });
+      } else {
+        drawArticulatedCharacter(pctx, 32, 34, {
+          skin: player.skin, hair: "#1e293b", outfit: player.outfit, scale: 1.15
         });
-        playSfx('jump');
+      }
+    }
+
+    function syncDialogueUI(entry) {
+      document.getElementById("dialogueSpeaker").textContent = entry.speaker;
+      document.getElementById("dialogueText").textContent = entry.text;
+      renderPortrait(entry.char);
+    }
+
+    function startDialogue3Way() {
+      state.mode = "dialogue";
+      state.dialogueIdx = 0;
+      syncDialogueUI(dialogue3Way[0]);
+      audio.tone(520, 0.1, "triangle", 0.05);
+    }
+
+    function startIntro() {
+      state.mode = "intro";
+      state.introStep = 0;
+      syncDialogueUI(introLines[0]);
+      audio.tone(440, 0.12, "square", 0.05);
+    }
+
+    function startGame() {
+      state.mode = "play";
+      audio.jump();
+    }
+
+    function updatePlay() {
+      const left = state.keys["ArrowLeft"] || state.keys["KeyA"];
+      const right = state.keys["ArrowRight"] || state.keys["KeyD"];
+      const jump = state.keys["Space"] || state.keys["KeyZ"] || state.keys["ArrowUp"] || state.keys["KeyW"];
+
+      if (left) { player.vx = -4.2; player.facing = -1; }
+      else if (right) { player.vx = 4.2; player.facing = 1; }
+      else { player.vx *= 0.78; }
+
+      if (jump && player.onGround) {
+        player.vy = -12.5;
+        player.onGround = false;
+        audio.jump();
       }
 
-      function jump() {
-        if (state.mode !== 'play' || state.finished) return;
-        if (player.grounded) {
-          player.vy = -13.2;
-          player.grounded = false;
-          playSfx('jump');
+      player.vy += 0.62;
+      player.x = Math.max(24, Math.min(2420, player.x + player.vx));
+      player.y += player.vy;
+
+      if (player.y >= groundY - 32) {
+        player.y = groundY - 32;
+        player.vy = 0;
+        player.onGround = true;
+      }
+
+      if (Math.abs(player.vx) > 0.4 && player.onGround) {
+        player.walkPhase += 0.28;
+      } else {
+        player.walkPhase = 0;
+      }
+
+      state.cameraX = Math.max(0, Math.min(2480 - canvas.width, player.x - 240));
+
+      // Blocos de conceitos
+      for (const c of concepts) {
+        if (!c.got && Math.hypot(player.x - c.x, player.y - c.y) < 52) {
+          c.got = true;
+          state.scoreConcepts += 1;
+          state.autonomy = Math.min(100, state.autonomy + 5);
+          state.callout = { speaker: "Conceito", text: c.label + " coletado!", timer: 160 };
+          audio.tone(880, 0.12, "triangle", 0.06);
         }
       }
 
-      function damagePlayer(reason) {
-        if (player.invuln > 0 || state.finished) return;
-        state.lives -= 1;
-        state.autonomy = Math.max(10, state.autonomy - 15);
-        player.invuln = 75;
-        state.message = reason;
-        playSfx('hit');
-        spawnParticles(player.x + 16, player.y + 24, '#ef4444');
-
-        if (state.lives <= 0) {
-          state.message = 'Sistema irritado ao limite! Reiniciando fase 1-1...';
-          setTimeout(() => resetLevel(false), 900);
+      // Aparição de guardiões (som + balão complementar)
+      for (const g of guardians) {
+        const screenX = g.x - state.cameraX;
+        if (!g.spawned && screenX > 60 && screenX < canvas.width - 80) {
+          g.spawned = true;
+          audio.authorSpawn(g.key);
+          state.callout = { speaker: g.name, text: g.roleText, timer: 240 };
+          document.getElementById("hudAuthorCallout").textContent = g.name + " entrou!";
         }
-        updateHud();
-      }
-
-      function finishStage() {
-        if (state.finished) return;
-        state.finished = true;
-        playSfx('win');
-        const name = document.getElementById('playerName').value.trim() || 'Pesquisador(a)';
-        const role = document.getElementById('playerRole').value;
-        document.getElementById('summaryLead').textContent =
-          `${name} (${role}) concluiu o protótipo sob orientação do Prof. Dr. Leonel Severo Rocha e gestão de Esdras Silva Sales Barbosa — Autonomia: ${state.autonomy}% · Guardiões superados: ${state.defeatedGuardians.size}/4.`;
-        const ul = document.getElementById('collectedList');
-        ul.innerHTML = '';
-        (state.collected.length ? state.collected : ['Nenhum bloco ? coletado nesta corrida.']).forEach((c) => {
-          const li = document.createElement('li');
-          li.textContent = c;
-          ul.appendChild(li);
-        });
-        document.getElementById('summaryBox').classList.add('open');
-      }
-
-      function rectOverlap(a, b) {
-        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-      }
-
-      // Desenho articulado 16-bit (cabeça, cabelo, óculos, tronco, braços, mãos, pernas, botas)
-      function drawArticulatedSprite(opts) {
-        const {
-          x, y,
-          hair = '#0b0f19',
-          glasses = 'black',
-          outfit = '#090d16',
-          glove = '#f8fafc',
-          skin = '#f1c27d',
-          boot = '#1e293b',
-          walkPhase = 0,
-          gesture = 0,
-          facing = 1,
-          scale = 1
-        } = opts;
-
-        const legSwing = Math.sin(walkPhase) * 6;
-        const armSwing = Math.cos(walkPhase) * 5 + gesture * 6;
-
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(facing * scale, scale);
-
-        // Pernas articuladas + botas
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(-9, 28 + legSwing * 0.4, 7, 14 - legSwing * 0.3);
-        ctx.fillRect(2, 28 - legSwing * 0.4, 7, 14 + legSwing * 0.3);
-        ctx.fillStyle = boot;
-        ctx.fillRect(-11, 39 + legSwing * 0.4, 10, 6);
-        ctx.fillRect(1, 39 - legSwing * 0.4, 10, 6);
-
-        // Tronco / Vestimenta
-        ctx.fillStyle = outfit;
-        ctx.fillRect(-11, 14, 22, 16);
-        ctx.fillStyle = '#eab856';
-        ctx.fillRect(-2, 15, 4, 14);
-
-        // Braço traseiro + mão
-        ctx.fillStyle = outfit;
-        ctx.fillRect(-16, 15 - armSwing * 0.5, 6, 12);
-        ctx.fillStyle = skin;
-        ctx.fillRect(-16, 26 - armSwing * 0.5, 5, 4);
-        ctx.fillStyle = glove;
-        ctx.fillRect(-17, 29 - armSwing * 0.5, 6, 4);
-
-        // Cabeça + cabelo preto
-        ctx.fillStyle = skin;
-        ctx.fillRect(-10, -4, 20, 18);
-        ctx.fillStyle = hair;
-        ctx.fillRect(-11, -8, 22, 7);
-        ctx.fillRect(-11, -2, 3, 7);
-
-        // Óculos
-        if (glasses !== 'none') {
-          ctx.fillStyle = glasses === 'black' ? '#090d16' : '#e2e8f0';
-          ctx.fillRect(-7, 2, 7, 5);
-          ctx.fillRect(2, 2, 7, 5);
-          ctx.fillRect(0, 4, 2, 2);
-        }
-
-        // Braço frontal + mão articulada
-        ctx.fillStyle = outfit;
-        ctx.fillRect(10, 15 + armSwing * 0.5, 6, 12);
-        ctx.fillStyle = skin;
-        ctx.fillRect(11, 26 + armSwing * 0.5, 5, 4);
-        ctx.fillStyle = glove;
-        ctx.fillRect(10, 29 + armSwing * 0.5, 7, 4);
-
-        ctx.restore();
-      }
-
-      function drawSpeechBubble(x, y, w, h, title, lines, accent) {
-        ctx.save();
-        ctx.fillStyle = '#090d16';
-        ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
-        ctx.fillStyle = '#fcfaf5';
-        ctx.fillRect(x, y, w, h);
-        ctx.fillStyle = accent || '#eab856';
-        ctx.fillRect(x, y, w, 22);
-
-        ctx.fillStyle = '#090d16';
-        ctx.font = 'bold 11px monospace';
-        ctx.fillText(title, x + 10, y + 15);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '12px monospace';
-        lines.forEach((ln, i) => ctx.fillText(ln, x + 10, y + 40 + i * 18));
-        ctx.restore();
-      }
-
-      function step() {
-        state.animTick += 0.14;
-
-        if (state.mode === 'play' && !state.finished) {
-          state.time = Math.max(0, state.time - 1 / 60);
-          if (state.time === 0) damagePlayer('Tempo esgotado na deliberação!');
-
-          const left = state.keys['ArrowLeft'] || state.keys['KeyA'];
-          const right = state.keys['ArrowRight'] || state.keys['KeyD'];
-          if (left) { player.vx = -4.6; player.facing = -1; }
-          else if (right) { player.vx = 4.6; player.facing = 1; }
-          else { player.vx *= 0.78; }
-
-          player.vy += 0.62;
-          player.x = Math.max(0, Math.min(WORLD_WIDTH - player.w, player.x + player.vx));
-          player.y += player.vy;
-          player.grounded = false;
-
-          for (const p of platforms) {
-            if (player.vy >= 0 &&
-                player.x + player.w > p.x && player.x < p.x + p.w &&
-                player.y + player.h >= p.y && player.y + player.h - player.vy <= p.y + 16) {
-              player.y = p.y - player.h;
-              player.vy = 0;
-              player.grounded = true;
-            }
-          }
-
-          // Blocos `?`
-          for (const b of blocks) {
-            if (!b.hit && player.vy < 0 && rectOverlap(
-              { x: player.x, y: player.y, w: player.w, h: 10 },
-              b
-            )) {
-              b.hit = true;
-              player.vy = 2.5;
-              state.collected.push(b.concept);
+        if (!g.defeated) {
+          for (let i = projectiles.length - 1; i >= 0; i--) {
+            const p = projectiles[i];
+            if (Math.abs(p.x - g.x) < 34 && Math.abs(p.y - g.y) < 42) {
+              projectiles.splice(i, 1);
+              g.defeated = true;
+              state.defeatedGuardians += 1;
               state.autonomy = Math.min(100, state.autonomy + 5);
-              state.message = `Conceito desbloqueado: ${b.concept}`;
-              playSfx('coin');
-              spawnParticles(b.x + 18, b.y + 18, '#eab856');
+              audio.tone(660, 0.14, "square", 0.06);
             }
           }
-
-          // Projéteis de argumento
-          for (let i = state.projectiles.length - 1; i >= 0; i--) {
-            const pr = state.projectiles[i];
-            pr.x += pr.vx;
-            pr.life -= 1;
-            let hit = false;
-            for (const g of guardians) {
-              if (g.hp > 0 && rectOverlap(pr, g)) {
-                g.hp -= 1;
-                hit = true;
-                spawnParticles(g.x + 18, g.y + 18, g.color);
-                if (g.hp <= 0) {
-                  state.defeatedGuardians.add(g.id);
-                  state.autonomy = Math.min(100, state.autonomy + 8);
-                  state.message = `Diálogo superado com ${g.id} (${g.note})!`;
-                  playSfx('coin');
-                }
-                break;
-              }
-            }
-            if (hit || pr.life <= 0) state.projectiles.splice(i, 1);
-          }
-
-          // Guardiões teóricos
-          for (const g of guardians) {
-            if (g.hp <= 0) continue;
-            g.x += g.vx;
-            if (g.x < g.minX || g.x + g.w > g.maxX) g.vx *= -1;
-            if (rectOverlap(player, g)) {
-              if (player.vy > 0 && player.y + player.h - player.vy <= g.y + 14) {
-                g.hp = 0;
-                player.vy = -10.5;
-                state.defeatedGuardians.add(g.id);
-                state.message = `Salto dialético sobre ${g.id}!`;
-                playSfx('coin');
-              } else {
-                damagePlayer(`Colisão dogmática com ${g.id} — use X/Enter para argumentar.`);
-              }
-            }
-          }
-
-          // Abismo de Corrupção Sistêmica
-          if (player.y > canvas.height + 60) {
-            player.x = Math.max(40, state.cameraX + 40);
-            player.y = 140;
-            player.vy = 0;
-            damagePlayer('Queda no abismo de Corrupção Sistêmica!');
-          }
-
-          if (player.x + player.w >= flag.x) finishStage();
-          if (player.invuln > 0) player.invuln -= 1;
-
-          const targetCam = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, player.x - canvas.width * 0.35));
-          state.cameraX += (targetCam - state.cameraX) * 0.14;
-          updateHud();
         }
-
-        for (let i = state.particles.length - 1; i >= 0; i--) {
-          const pt = state.particles[i];
-          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.3; pt.life -= 1;
-          if (pt.life <= 0) state.particles.splice(i, 1);
-        }
-
-        draw();
-        requestAnimationFrame(step);
       }
 
-      function drawBackgroundParallax() {
-        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, '#0f2557');
-        grad.addColorStop(0.65, '#1d4ed8');
-        grad.addColorStop(1, '#38bdf8');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        projectiles[i].x += projectiles[i].vx;
+        projectiles[i].life -= 1;
+        if (projectiles[i].life <= 0) projectiles.splice(i, 1);
+      }
 
-        // Camada distante (montanhas/paralaxe 0.25x)
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.38)';
-        for (let i = -1; i < 10; i++) {
-          const mx = i * 180 - ((state.cameraX * 0.25) % 180);
+      if (state.callout.timer > 0) state.callout.timer -= 1;
+    }
+
+    function drawBackground() {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, "#192d59");
+      grad.addColorStop(0.65, "#3b6ea5");
+      grad.addColorStop(1, "#89c2d9");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Paralaxe SNES
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      for (let i = 0; i < 8; i++) {
+        const cx = ((i * 220 - state.cameraX * 0.25) % (canvas.width + 200)) - 80;
+        ctx.beginPath();
+        ctx.roundRect(cx, 70 + (i % 3) * 32, 110, 26, 13);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#2daa7e";
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+      ctx.fillStyle = "#5c4033";
+      ctx.fillRect(0, groundY + 18, canvas.width, canvas.height - groundY - 18);
+    }
+
+    function render() {
+      state.tick += 1;
+      drawBackground();
+
+      if (state.mode === "intro") {
+        const line = introLines[state.introStep] || introLines[0];
+        ctx.fillStyle = "rgba(8, 12, 24, 0.72)";
+        ctx.fillRect(56, 44, canvas.width - 112, 130);
+        ctx.strokeStyle = "#f9c74f";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(56, 44, canvas.width - 112, 130);
+
+        ctx.fillStyle = "#f9c74f";
+        ctx.font = "bold 24px Segoe UI, sans-serif";
+        ctx.fillText("ABERTURA SNES · PROTÓTIPO 16-BIT", 80, 84);
+        ctx.fillStyle = "#f3f6ff";
+        ctx.font = "16px Segoe UI, sans-serif";
+        ctx.fillText(line.text, 80, 124);
+        ctx.fillStyle = "#b8c4e0";
+        ctx.font = "13px Segoe UI, sans-serif";
+        ctx.fillText("Clique em 'Próximo Balão' ou 'Jogar' para entrar na fase.", 80, 154);
+
+        drawArticulatedCharacter(ctx, 320, 360, { ...leonel, walk: state.tick * 0.06, scale: 1.5, label: "Prof. Leonel" });
+        drawArticulatedCharacter(ctx, 520, 360, { ...esdras, walk: state.tick * 0.05, facing: -1, scale: 1.45, label: "Esdras (Gerente)" });
+        drawSpeechBubble(ctx, 360, 290, line.speaker, line.text);
+      } else if (state.mode === "dialogue") {
+        const line = dialogue3Way[state.dialogueIdx] || dialogue3Way[0];
+        drawArticulatedCharacter(ctx, 220, 360, { ...leonel, scale: 1.4, label: "Prof. Leonel" });
+        drawArticulatedCharacter(ctx, 480, 360, { ...esdras, facing: -1, scale: 1.38, label: "Esdras (Gerente)" });
+        drawArticulatedCharacter(ctx, 740, 360, {
+          skin: player.skin, hair: "#1e293b", outfit: player.outfit, facing: -1, scale: 1.35, label: player.name
+        });
+        drawSpeechBubble(ctx, 480, 275, line.speaker, line.text, "#2daa7e");
+      } else {
+        updatePlay();
+
+        for (const c of concepts) {
+          const sx = c.x - state.cameraX;
+          ctx.fillStyle = c.got ? "#475569" : "#f9c74f";
+          ctx.fillRect(sx - 18, c.y - 18, 36, 36);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 18px Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(c.got ? "✓" : "?", sx, c.y + 6);
+          ctx.textAlign = "left";
+        }
+
+        for (const g of guardians) {
+          const sx = g.x - state.cameraX;
+          if (sx < -80 || sx > canvas.width + 80) continue;
+          drawArticulatedCharacter(ctx, sx, g.y, {
+            skin: "#e5c29f",
+            hair: g.hair,
+            outfit: g.color,
+            facing: -1,
+            walk: g.defeated ? 0 : state.tick * 0.08,
+            label: g.defeated ? g.name + " (OK)" : g.name
+          });
+          if (g.spawned && !g.defeated) {
+            drawSpeechBubble(ctx, sx, g.y - 52, g.name, g.roleText, g.color);
+          }
+        }
+
+        for (const p of projectiles) {
+          const sx = p.x - state.cameraX;
+          ctx.fillStyle = "#f9c74f";
           ctx.beginPath();
-          ctx.moveTo(mx, GROUND_Y);
-          ctx.lineTo(mx + 90, 220);
-          ctx.lineTo(mx + 180, GROUND_Y);
-          ctx.closePath();
+          ctx.arc(sx, p.y, 7, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Abismo inferior
-        ctx.fillStyle = '#450a0a';
-        ctx.fillRect(0, GROUND_Y + 28, canvas.width, 80);
-      }
-
-      function draw() {
-        drawBackgroundParallax();
-
-        ctx.save();
-        ctx.translate(-state.cameraX, 0);
-
-        // Plataformas
-        for (const p of platforms) {
-          ctx.fillStyle = '#334155';
-          ctx.fillRect(p.x, p.y, p.w, p.h);
-          ctx.fillStyle = '#22c55e';
-          ctx.fillRect(p.x, p.y, p.w, 12);
-        }
-
-        // Blocos `?`
-        for (const b of blocks) {
-          ctx.fillStyle = b.hit ? '#475569' : '#eab856';
-          ctx.fillRect(b.x, b.y, b.w, b.h);
-          ctx.strokeStyle = '#090d16';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(b.x, b.y, b.w, b.h);
-          ctx.fillStyle = '#090d16';
-          ctx.font = 'bold 18px monospace';
-          ctx.fillText(b.hit ? '✓' : '?', b.x + 12, b.y + 25);
-        }
-
-        // Bandeira de chegada
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(flag.x, flag.y, 6, flag.h);
-        ctx.fillStyle = '#eab856';
-        ctx.fillRect(flag.x + 6, flag.y + 8, 46, 26);
-
-        // NPCs iniciais (Prof. Leonel e Esdras)
-        drawArticulatedSprite({
-          x: 150, y: GROUND_Y - 46,
-          hair: '#0b0f19', glasses: 'black', outfit: '#0f172a', glove: '#eab856',
-          walkPhase: 0, gesture: state.mode === 'dialogue' && state.dialogueIndex === 0 ? Math.sin(state.animTick * 2) : 0,
-          facing: 1, scale: 1
-        });
-        drawArticulatedSprite({
-          x: 215, y: GROUND_Y - 46,
-          hair: '#2c1e16', glasses: 'round', outfit: '#1d4ed8', glove: '#f8fafc',
-          walkPhase: 0, gesture: state.mode === 'dialogue' && state.dialogueIndex === 1 ? Math.sin(state.animTick * 2) : 0,
-          facing: -1, scale: 1
+        drawArticulatedCharacter(ctx, player.x - state.cameraX, player.y, {
+          skin: player.skin,
+          hair: "#1e293b",
+          outfit: player.outfit,
+          facing: player.facing,
+          walk: player.walkPhase,
+          label: player.name
         });
 
-        // Guardiões (Kelsen, Bobbio, Dworkin, Luhmann)
-        for (const g of guardians) {
-          if (g.hp <= 0) continue;
-          drawArticulatedSprite({
-            x: g.x + 18, y: g.y,
-            hair: '#e2e8f0', glasses: 'black', outfit: g.color, glove: '#fef08a',
-            walkPhase: state.animTick * 0.7, gesture: 0, facing: g.vx >= 0 ? 1 : -1, scale: 0.96
-          });
-          ctx.fillStyle = '#090d16';
-          ctx.fillRect(g.x - 14, g.y - 24, 68, 16);
-          ctx.fillStyle = '#fef08a';
-          ctx.font = 'bold 10px monospace';
-          ctx.fillText(g.id, g.x - 8, g.y - 12);
+        if (state.callout.timer > 0) {
+          drawSpeechBubble(ctx, canvas.width / 2, 118, state.callout.speaker, state.callout.text, "#e83f6f");
         }
-
-        // Projéteis de argumento
-        for (const pr of state.projectiles) {
-          ctx.fillStyle = '#fef08a';
-          ctx.fillRect(pr.x, pr.y, pr.w, pr.h);
-        }
-
-        // Avatar articulado do jogador
-        if (player.invuln % 8 < 5) {
-          const hair = document.getElementById('playerHair').value;
-          const glasses = document.getElementById('playerGlasses').value;
-          const outfitVal = document.getElementById('playerOutfit').value;
-          const outfitColor = outfitVal === 'toga' ? '#090d16' : outfitVal === 'blazer' ? '#1e3a8a' : '#0f766e';
-          const moving = Math.abs(player.vx) > 0.35;
-
-          drawArticulatedSprite({
-            x: player.x + 17, y: player.y + 4,
-            hair, glasses, outfit: outfitColor, glove: '#ffffff',
-            walkPhase: moving ? state.animTick * 1.4 : 0,
-            gesture: state.mode === 'dialogue' && state.dialogueIndex === 2 ? Math.sin(state.animTick * 2) : 0,
-            facing: player.facing, scale: 1.05
-          });
-        }
-
-        // Partículas
-        for (const pt of state.particles) {
-          ctx.fillStyle = pt.color;
-          ctx.fillRect(pt.x, pt.y, 6, 6);
-        }
-
-        ctx.restore();
-
-        // Cena de Abertura SNES com Prof. Leonel
-        if (state.mode === 'intro') {
-          ctx.fillStyle = 'rgba(6, 10, 22, 0.72)';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          drawArticulatedSprite({
-            x: 155, y: 185,
-            hair: '#0b0f19', glasses: 'black', outfit: '#0f172a', glove: '#eab856',
-            walkPhase: 0, gesture: Math.sin(state.animTick * 1.8), facing: 1, scale: 2.35
-          });
-
-          const slide = INTRO_SLIDES[state.introIndex];
-          drawSpeechBubble(
-            265, 92, 635, 138,
-            `[PROTÓTIPO] ${slide.speaker} — SNES 16-BIT`,
-            slide.lines,
-            '#eab856'
-          );
-        }
-
-        // Balão de Diálogo 3-Vias (Leonel, Esdras, Orientando)
-        if (state.mode === 'dialogue') {
-          const script = getDialogueScript();
-          const current = script[state.dialogueIndex];
-          drawSpeechBubble(
-            90, 62, 780, 122,
-            `DIÁLOGO 3-VIAS · ${current.speaker}`,
-            current.lines,
-            '#38bdf8'
-          );
-        }
-
-        // Faixa inferior do canvas com mensagem do mentor
-        ctx.fillStyle = 'rgba(9, 13, 22, 0.88)';
-        ctx.fillRect(12, canvas.height - 36, canvas.width - 24, 26);
-        ctx.fillStyle = '#fef08a';
-        ctx.font = '12px monospace';
-        ctx.fillText(state.message.slice(0, 112), 22, canvas.height - 19);
       }
 
-      // Menu overlay controls
-      const menuOverlay = document.getElementById('menuOverlay');
-      function openMenu(tabId) {
-        menuOverlay.classList.add('open');
-        if (tabId) activateTab(tabId);
+      document.getElementById("hudMode").textContent = state.mode.toUpperCase();
+      document.getElementById("hudConcepts").textContent = state.scoreConcepts + " / 4";
+      document.getElementById("hudGuardians").textContent = state.defeatedGuardians + " / 4";
+      document.getElementById("hudAutonomy").textContent = state.autonomy + "%";
+
+      requestAnimationFrame(render);
+    }
+
+    // Controles e UI
+    window.addEventListener("keydown", (e) => {
+      state.keys[e.code] = true;
+      if (e.code === "Escape") toggleModal(false);
+      if (state.mode === "play" && (e.code === "KeyX" || e.code === "Enter")) {
+        projectiles.push({ x: player.x + player.facing * 24, y: player.y + 10, vx: player.facing * 9, life: 55 });
+        audio.arg();
       }
-      function closeMenu() { menuOverlay.classList.remove('open'); }
-      function activateTab(tabId) {
-        document.querySelectorAll('.menu-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
-        document.querySelectorAll('.menu-pane').forEach((p) => p.classList.toggle('active', p.id === tabId));
+    });
+    window.addEventListener("keyup", (e) => { state.keys[e.code] = false; });
+
+    document.getElementById("playerName").addEventListener("input", (e) => { player.name = e.target.value || "Pesquisador(a)"; });
+    document.getElementById("playerRole").addEventListener("change", (e) => { player.role = e.target.value; });
+    document.getElementById("playerSkin").addEventListener("change", (e) => { player.skin = e.target.value; });
+    document.getElementById("playerOutfit").addEventListener("change", (e) => { player.outfit = e.target.value; });
+
+    document.getElementById("btnStart").addEventListener("click", startGame);
+    document.getElementById("btnPlayNow").addEventListener("click", startGame);
+    document.getElementById("btnIntro").addEventListener("click", startIntro);
+    document.getElementById("btnDialogue").addEventListener("click", startDialogue3Way);
+
+    document.getElementById("btnNextLine").addEventListener("click", () => {
+      if (state.mode === "intro") {
+        state.introStep = (state.introStep + 1) % introLines.length;
+        syncDialogueUI(introLines[state.introStep]);
+      } else {
+        state.dialogueIdx = (state.dialogueIdx + 1) % dialogue3Way.length;
+        syncDialogueUI(dialogue3Way[state.dialogueIdx]);
       }
+    });
 
-      // Eventos de teclado e touch
-      window.addEventListener('keydown', (e) => {
-        if (e.code === 'Escape') {
-          if (menuOverlay.classList.contains('open')) closeMenu();
-          else openMenu('tabStart');
-          return;
-        }
-        if (menuOverlay.classList.contains('open')) return;
+    document.getElementById("btnScanlines").addEventListener("click", (e) => {
+      state.scanlines = !state.scanlines;
+      document.getElementById("stageBox").classList.toggle("scanlines", state.scanlines);
+      e.target.textContent = "Scanlines: " + (state.scanlines ? "ON" : "OFF");
+    });
 
-        state.keys[e.code] = true;
-        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+    document.getElementById("btnSfx").addEventListener("click", (e) => {
+      state.sfx = !state.sfx;
+      e.target.textContent = "SFX: " + (state.sfx ? "ON" : "OFF");
+    });
 
-        if (state.mode === 'intro' || state.mode === 'dialogue') {
-          if (e.code === 'Enter' || e.code === 'Space') advanceScene();
-          return;
-        }
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    function toggleModal(open) { modalBackdrop.classList.toggle("open", open); }
+    document.getElementById("btnMenu").addEventListener("click", () => {
+      document.getElementById("modalTitle").textContent = "Menus & Créditos — Protótipo";
+      document.getElementById("modalBody").innerHTML = `
+        <p><strong>Aviso:</strong> Protótipo acadêmico interativo para o Grupo de Estudos Teoria do Direito (CNPq · PPGD UNISINOS).</p>
+        <ul>
+          <li><strong>Coordenação Doutrinária:</strong> Prof. Dr. Leonel Severo Rocha (cabelo preto e óculos pretos).</li>
+          <li><strong>Gerente do Grupo:</strong> Esdras Silva Sales Barbosa (avatar articulado negro).</li>
+          <li><strong>Público-alvo:</strong> Orientados, mestrandos, doutorandos e iniciação científica (IC).</li>
+          <li><strong>Design &amp; Desenvolvimento:</strong> Fábio Wlademir (TI Suporte NOC/SOC, graduando em Direito, voluntário).</li>
+        </ul>
+      `;
+      toggleModal(true);
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", () => toggleModal(false));
 
-        if (e.code === 'Space' || e.code === 'KeyZ') jump();
-        if (e.code === 'KeyX' || e.code === 'Enter') fireArgument();
-      });
-      window.addEventListener('keyup', (e) => { state.keys[e.code] = false; });
+    // Touch
+    const bindHold = (id, code) => {
+      const el = document.getElementById(id);
+      el.addEventListener("pointerdown", () => { state.keys[code] = true; });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(ev => el.addEventListener(ev, () => { state.keys[code] = false; }));
+    };
+    bindHold("touchLeft", "ArrowLeft");
+    bindHold("touchRight", "ArrowRight");
+    bindHold("touchJump", "Space");
+    document.getElementById("touchArg").addEventListener("pointerdown", () => {
+      projectiles.push({ x: player.x + player.facing * 24, y: player.y + 10, vx: player.facing * 9, life: 55 });
+      audio.arg();
+    });
 
-      document.querySelectorAll('.touch-btn').forEach((btn) => {
-        const code = btn.dataset.key;
-        const press = (ev) => {
-          ev.preventDefault();
-          state.keys[code] = true;
-          if (state.mode !== 'play') { advanceScene(); return; }
-          if (code === 'Space') jump();
-          if (code === 'KeyX') fireArgument();
-        };
-        const release = (ev) => { ev.preventDefault(); state.keys[code] = false; };
-        btn.addEventListener('pointerdown', press);
-        btn.addEventListener('pointerup', release);
-        btn.addEventListener('pointerleave', release);
-      });
-
-      document.querySelectorAll('.menu-tab-btn').forEach((b) => b.addEventListener('click', () => activateTab(b.dataset.tab)));
-      document.getElementById('btnOpenMenuTop').addEventListener('click', () => openMenu('tabStart'));
-      document.getElementById('btnMenuHud').addEventListener('click', () => openMenu('tabStart'));
-      document.getElementById('btnCloseMenu').addEventListener('click', closeMenu);
-      document.getElementById('menuStartPlay').addEventListener('click', () => { closeMenu(); resetLevel(false); });
-      document.getElementById('menuStartDialogue').addEventListener('click', () => { closeMenu(); resetLevel(true); startDialogue(); });
-      document.getElementById('menuWatchIntro').addEventListener('click', () => { closeMenu(); resetLevel(true); startIntro(); });
-      document.getElementById('menuPlayIntroBtn').addEventListener('click', () => { closeMenu(); resetLevel(true); startIntro(); });
-      document.getElementById('menuFocusCustom').addEventListener('click', () => {
-        closeMenu();
-        document.getElementById('customizeSection').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      document.getElementById('btnAdvanceScene').addEventListener('click', advanceScene);
-      document.getElementById('btnSkipScene').addEventListener('click', startGameplay);
-      document.getElementById('btnReplayIntro').addEventListener('click', startIntro);
-      document.getElementById('btnReplayDialogue').addEventListener('click', startDialogue);
-
-      document.getElementById('btnScanlines').addEventListener('click', (e) => {
-        const vp = document.getElementById('viewport');
-        const on = vp.classList.toggle('scanlines');
-        e.target.textContent = `SCANLINES: ${on ? 'ON' : 'OFF'}`;
-      });
-
-      document.getElementById('btnMute').addEventListener('click', (e) => {
-        muted = !muted;
-        e.target.textContent = `SFX: ${muted ? 'OFF' : 'ON'}`;
-        e.target.classList.toggle('muted', muted);
-      });
-
-      document.getElementById('btnRestart').addEventListener('click', () => resetLevel(false));
-      document.getElementById('btnPlayAgain').addEventListener('click', () => resetLevel(false));
-
-      resetLevel(true);
-      startIntro();
-      requestAnimationFrame(step);
-    })();
+    syncDialogueUI(introLines[0]);
+    render();
   </script>
 </body>
 </html>
