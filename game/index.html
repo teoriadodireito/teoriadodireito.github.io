@@ -8,16 +8,19 @@
        CRÉDITOS & AUTORIA DO CÓDIGO (DESIGN & DESENVOLVIMENTO)
        Projeto: Paradoxos do Sistema: Teoria do Direito & Autopoiese
        Grupo de Pesquisa: Teoria do Direito (Certificado CNPq · PPGD UNISINOS)
-       Gerência do Grupo: Esdras (Gestão Acadêmica)
+       Gerência do Grupo: Esdras Silva Sales Barbosa (Gestão Acadêmica)
        Coordenação / Referência Doutrinária: Prof. Dr. Leonel Severo Rocha
-       Design & Desenvolvimento: Fábio Wlademir
+       Design & Desenvolvimento: Fábio Wlademir (Fábio Wlademir Rodrigues da Silva)
        Perfil: Profissional de TI (Suporte NOC / SOC), graduando em Direito,
                ex-aluno da disciplina Teoria do Direito e voluntário do
                Grupo de Pesquisas Teoria do Direito.
+       Conformidade: WCAG 2.2 · eMAG · LBI
        Site Oficial: https://teoriadodireito.github.io/
        Livraria do Grupo: https://teoriadodireito.github.io/livraria.html
+       Portfólio: https://fabiowlademir.github.io/
        Copyright: © 2026 / 2027 Todos os direitos reservados.
        ========================================================================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
     /* ==========================================================================
        DESIGN TOKENS & PALETA ACADÊMICA (AZUL-MARINHO, ÂMBAR/DOURADO & PERGAMINHO)
@@ -93,10 +96,20 @@
       gap: 0.75rem;
     }
 
+    .portal-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--gold-500);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
     .crest-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
       display: flex;
       align-items: center;
@@ -104,9 +117,58 @@
       color: var(--navy-950);
       font-weight: bold;
       font-family: var(--font-serif);
-      font-size: 1.15rem;
-      box-shadow: 0 0 12px rgba(212, 154, 53, 0.4);
+      font-size: 1.2rem;
+      box-shadow: 0 0 12px rgba(212, 154, 53, 0.35);
       flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--gold-400);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      letter-spacing: 0.03em;
+    }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .portal-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .portal-nav a:hover,
+    .portal-nav a:focus-visible {
+      color: var(--gold-400);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .portal-nav a.active {
+      color: var(--navy-950);
+      background: var(--gold-400);
+      font-weight: 700;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
     }
 
     .brand-text h1 {
@@ -1133,6 +1195,44 @@
     .footer-links a:hover {
       text-decoration: underline;
     }
+
+    .footer-meta-grid {
+      width: 100%;
+      margin-top: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .dev-social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+      justify-content: center;
+    }
+
+    .dev-social-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 154, 53, 0.28);
+    }
+
+    .dev-social-links a:hover {
+      color: var(--gold-400);
+      background: rgba(212, 154, 53, 0.14);
+    }
   </style>
 </head>
 <body>
@@ -1140,12 +1240,31 @@
   <!-- CABEÇALHO INSTITUCIONAL -->
   <header class="top-banner">
     <div class="brand-badge">
-      <div class="crest-icon">§</div>
+      <img
+        src="https://teoriadodireito.github.io/logo.jpg"
+        alt="Logo do Grupo de Pesquisa Teoria do Direito"
+        class="portal-logo-img"
+        onerror="this.style.display='none'; document.getElementById('headerLogoFallback').style.display='flex';"
+      />
+      <div id="headerLogoFallback" class="crest-icon" style="display:none;" aria-hidden="true">§</div>
       <div class="brand-text">
         <h1>Paradoxos do Sistema</h1>
-        <span>Grupo de Estudos em Teoria do Direito • CNPq / UNISINOS</span>
+        <span>Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS</span>
       </div>
     </div>
+
+    <nav class="portal-nav" aria-label="Navegação do portal Teoria do Direito">
+      <a href="../index.html">Início</a>
+      <a href="../sobre.html">Sobre</a>
+      <a href="../index.html#membros">Membros</a>
+      <a href="../artigos.html">Artigos</a>
+      <a href="../livraria.html">Livraria</a>
+      <a href="../index.html#noticias">Notícias</a>
+      <a href="../contato.html">Contato</a>
+      <a href="../politica-privacidade.html">Privacidade</a>
+      <a href="../sitemap.html">Mapa</a>
+      <a href="index.html" class="active" aria-current="page">Game</a>
+    </nav>
 
     <nav class="step-indicator" aria-label="Progresso da Simulação">
       <div class="step-pill active" id="pill-step-1">1. Pesquisador(a)</div>
@@ -1179,7 +1298,7 @@
             <div class="badge-preview-line" id="preview-line">Teoria dos Sistemas Autopoiéticos</div>
             <div class="badge-cnpq-tag">Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS</div>
             <div class="manager-callout">
-              <strong>Gerência do Grupo: Esdras</strong>
+              <strong>Gerência do Grupo: Esdras Silva Sales Barbosa</strong>
               Coordenação operacional, atas e acolhimento de orientandos e Iniciação Científica (IC).
             </div>
           </aside>
@@ -1447,19 +1566,35 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true">
-          <circle cx="18" cy="18" r="16" fill="#0f1e36" stroke="#d49a35" stroke-width="2.5" />
-          <text x="18" y="23" text-anchor="middle" fill="#eab856" font-family="Georgia, serif" font-size="16" font-weight="bold">§</text>
-        </svg>
+        <img
+          src="https://teoriadodireito.github.io/logo.jpg"
+          alt="Logo Teoria do Direito"
+          class="portal-logo-img"
+          style="width:32px;height:32px;"
+          onerror="this.style.display='none'; document.getElementById('footerLogoFallback').style.display='inline-flex';"
+        />
+        <span id="footerLogoFallback" class="crest-icon" style="display:none;width:32px;height:32px;font-size:0.95rem;" aria-hidden="true">§</span>
         <span>Teoria do Direito</span>
       </div>
       <div>Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS</div>
       <div>Design &amp; Desenvolvimento: <strong>Fábio Wlademir</strong> (TI Suporte NOC / SOC · Graduando em Direito · Voluntário do Grupo)</div>
       <div class="footer-links">
+        <a href="../index.html">Início</a>
+        <a href="../livraria.html">Livraria do Grupo</a>
         <a href="https://teoriadodireito.github.io/" target="_blank" rel="noopener noreferrer">teoriadodireito.github.io</a>
-        <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener noreferrer">Livraria do Grupo</a>
+        <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener noreferrer">Livraria (URL)</a>
       </div>
-      <div>© 2026 / 2027 Todos os direitos reservados.</div>
+      <div class="dev-social-links" aria-label="Links de Fábio Wlademir">
+        <a href="https://fabiowlademir.github.io/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Portfólio</a>
+        <a href="https://wa.me/5551998883187" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        <a href="https://www.linkedin.com/in/fabiowlademir/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+        <a href="https://www.youtube.com/@fabiowlademirrs" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a>
+        <a href="https://www.instagram.com/fabiowlademirrs" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram</a>
+      </div>
+      <div class="footer-meta-grid">
+        <span>Conformidade: <strong>WCAG 2.2</strong> · <strong>eMAG</strong> · <strong>LBI</strong></span>
+        <span>© 2026 / 2027 Todos os direitos reservados.</span>
+      </div>
     </div>
   </footer>
 
@@ -1468,14 +1603,31 @@
        CRÉDITOS TÉCNICOS: Fábio Wlademir (Design & Desenvolvimento)
        Profissional de TI Suporte NOC / SOC, graduando em Direito, ex-aluno da
        disciplina Teoria do Direito e voluntário do Grupo de Pesquisas.
+       Portfólio: https://fabiowlademir.github.io/
        ========================================================================== */
 
     const ROSTER_STORAGE_KEY = "unisinos_td_roster_v1";
     const DEFAULT_ROSTER = [
-      { id: "m1", name: "Esdras", category: "orientandos", roleLabel: "Gerente do Grupo · Orientando", topic: "Gestão acadêmica, atas e mediação de pesquisa" },
-      { id: "m2", name: "Fábio Wlademir", category: "ic", roleLabel: "Iniciação Científica · Design & Dev", topic: "TI NOC/SOC, Direito, Portal e Jogos Educativos" },
-      { id: "m3", name: "Vaga Orientado(a) M/D", category: "orientados", roleLabel: "Orientado(a) Mestre/Doutor", topic: "Egressos com tese/dissertação em Autopoiese" },
+      { id: "m1", name: "Esdras Silva Sales Barbosa", category: "orientandos", roleLabel: "Gerente do Grupo · Mestrado", topic: "Gestão acadêmica, atas e mediação de pesquisa" },
+      { id: "m2", name: "Fábio Wlademir Rodrigues da Silva", category: "ic", roleLabel: "Iniciação Científica · Design & Dev", topic: "TI NOC/SOC, Direito, Portal e Jogos Educativos" },
+      { id: "m3", name: "Bernardo Leandro Carvalho Costa", category: "orientados", roleLabel: "Orientado / Coautor · Doutor", topic: "Constitucionalismo intersistêmico e Teoria Sistêmica" },
       { id: "m4", name: "Vaga IC Graduação", category: "ic", roleLabel: "Iniciação Científica (UNISINOS)", topic: "Leitura inicial de Luhmann, Kelsen, Bobbio e Dworkin" }
+    ];
+
+    const LIVRARIA_CATALOGO = [
+      "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (Lançamento 25 anos · 22 set. 2026, prefácio de Lenio Streck).",
+      "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito.",
+      "COSTA, Bernardo Leandro Carvalho; ROCHA, Leonel Severo. Constitucionalismo intersistêmico.",
+      "ROCHA, Leonel Severo; DUARTE, Francisco Carlos. Direito Ambiental e Autopoiese.",
+      "SCHWARTZ, Germano; PRIBÁN, Jirí; ROCHA, Leonel Severo. Sociologia Sistêmico-autopoiética das Constituições.",
+      "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Constitucionalismo social: constituição na globalização.",
+      "ROCHA, Leonel Severo. Paradoxos da Auto-Observação: Percursos da Teoria Jurídica Contemporânea.",
+      "ROCHA, Leonel Severo. Epistemologia Jurídica e Democracia.",
+      "ROCHA, Leonel Severo. Educação jurídica e a formação de profissionais do futuro.",
+      "STRECK, Lenio Luiz; ROCHA, Leonel Severo et al. Constituição, sistemas sociais e hermenêutica (Vol. 13).",
+      "ROCHA, Leonel Severo; PÊPE, Albano Marcos Bastos. Genealogia da Crítica Jurídica: De Bachelard a Foucault.",
+      "CALLEGARI, André Luís; STRECK, Lenio Luiz; ROCHA, Leonel Severo. Constituição, Sistemas Sociais e Hermenêutica — Anuário 2010.",
+      "SANTOS, André Leonardo Copetti; STRECK, Lenio Luiz; ROCHA, Leonel Severo. Constituição, Sistemas Sociais e Hermenêutica — Anuário 2006."
     ];
 
     /* ==========================================================================
@@ -1599,9 +1751,10 @@
           <p>Na perspectiva trabalhada em nosso grupo de pesquisa na UNISINOS (dialogando com Niklas Luhmann e Marcelo Neves), isso caracteriza <strong>corrupção sistêmica (alopoiese)</strong>: o Direito deixa de reproduzir suas próprias operações normativas e passa a funcionar como mero apêndice da contabilidade pública.</p>
         `,
         biblio: [
-          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026). Livraria do Grupo.",
-          "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito. Porto Alegre: Livraria do Advogado.",
-          "LUHMANN, Niklas. O Direito da Sociedade. São Paulo: Martins Fontes, 2016."
+          LIVRARIA_CATALOGO[0],
+          LIVRARIA_CATALOGO[1],
+          LIVRARIA_CATALOGO[4],
+          LIVRARIA_CATALOGO[6]
         ]
       },
       {
@@ -1619,7 +1772,9 @@
           <p>Contudo, sob a ótica da <em>Matriz Pragmático-Sistêmica</em>, o formalismo puro tende a fechar os olhos para a complexidade social (baixa <em>abertura cognitiva</em>). Se a decisão ignora totalmente os dilemas estruturais do SUS e o impacto sistêmico das decisões, o Direito corre o risco de produzir decisões formalmente válidas, porém socialmente ineficazes.</p>
         `,
         biblio: [
-          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026).",
+          LIVRARIA_CATALOGO[0],
+          LIVRARIA_CATALOGO[7],
+          LIVRARIA_CATALOGO[10],
           "KELSEN, Hans. Teoria Pura do Direito. 8. ed. São Paulo: WMF Martins Fontes, 2009.",
           "BOBBIO, Norberto. Teoria do Ordenamento Jurídico. 6. ed. Brasília: Editora UnB, 1995."
         ]
@@ -1639,9 +1794,11 @@
           <p>Porém, como alertamos em nossos estudos sobre <em>Constituição, Sistemas Sociais e Hermenêutica</em>, quando o Judiciário decide como um 'Juiz Hércules' onisciente sem observar as capacidades institucionais e os acoplamentos com o sistema de saúde pública, gera-se uma sobrecarga decisória que compromete a própria racionalidade e previsibilidade do sistema jurídico.</p>
         `,
         biblio: [
-          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026).",
-          "DWORKIN, Ronald. O Império do Direito. São Paulo: Martins Fontes, 2014.",
-          "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito."
+          LIVRARIA_CATALOGO[0],
+          LIVRARIA_CATALOGO[8],
+          LIVRARIA_CATALOGO[9],
+          LIVRARIA_CATALOGO[11],
+          LIVRARIA_CATALOGO[12]
         ]
       },
       {
@@ -1659,9 +1816,11 @@
           <p>Ao transformar dados técnicos e orçamentários em <em>irritações processadas internamente</em> pelos critérios jurídicos e pela integridade constitucional (integrando as contribuições de Kelsen, Bobbio, Dworkin e Luhmann), você efetivou a Constituição como verdadeiro <strong>acoplamento estrutural</strong> entre Direito, Política e Economia.</p>
         `,
         biblio: [
-          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026).",
-          "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito.",
-          "LUHMANN, Niklas. O Direito da Sociedade. São Paulo: Martins Fontes, 2016."
+          LIVRARIA_CATALOGO[0],
+          LIVRARIA_CATALOGO[1],
+          LIVRARIA_CATALOGO[2],
+          LIVRARIA_CATALOGO[3],
+          LIVRARIA_CATALOGO[5]
         ]
       }
     ];
