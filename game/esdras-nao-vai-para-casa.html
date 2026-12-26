@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Esdras não vai para casa | Jogo retrô estilo Atari</title>
+<meta name="description" content="Jogo retrô estilo Atari em homenagem a Esdras: ajude o pesquisador a fugir dos prazos no Bloco E da UNISINOS. Jogue no celular ou no PC.">
+<meta name="author" content="Fábio Wlademir">
+<link rel="canonical" href="https://teoriadodireito.github.io/game/esdras-nao-vai-para-casa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Esdras não vai para casa | Jogo retrô estilo Atari">
+<meta property="og:description" content="Jogo retrô estilo Atari em homenagem a Esdras: ajude o pesquisador a fugir dos prazos no Bloco E da UNISINOS. Jogue no celular ou no PC.">
+<meta property="og:url" content="https://teoriadodireito.github.io/game/esdras-nao-vai-para-casa/">
+<meta property="og:image" content="https://teoriadodireito.github.io/game/esdras-nao-vai-para-casa/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html,body{margin:0;height:100%;background:#0c0c14;color:#f5f0e1;font-family:monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+canvas{image-rendering:pixelated;width:min(100vw,calc((100dvh - 190px)*4/3),960px);aspect-ratio:4/3}
+#pad{display:flex;justify-content:space-between;width:min(100vw,520px);padding:0 10px;box-sizing:border-box}
+button{font:bold 22px monospace;background:#2a2d40;color:#ffd750;border:2px solid #ffd750;border-radius:12px;width:62px;height:56px;touch-action:none}
+#a{width:84px;background:#8c2a2a;color:#fff}
+#som{position:fixed;top:4px;right:4px;width:44px;height:34px;font-size:14px;opacity:.7}
+</style></head><body>
+<canvas id="c" width="320" height="240"></canvas>
+<div id="pad"><div><button data-k="left" aria-label="esquerda">◀</button> <button data-k="right" aria-label="direita">▶</button></div>
+<div><button data-k="up" aria-label="subir">▲</button> <button data-k="a" id="a">A</button></div></div>
+<button id="som">♪</button>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const face=new Image();face.src='rosto.png';
+const big=new Image();big.src='foto.png';
+const K={},P={};
+function down(k){if(!K[k])P[k]=true;K[k]=true;audio()}
+function up(k){K[k]=false}
+const MAP={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',' ':'a',Enter:'a'};
+addEventListener('keydown',e=>{const k=MAP[e.key]||MAP[e.key.toLowerCase()];if(k){e.preventDefault();down(k)}});
+addEventListener('keyup',e=>{const k=MAP[e.key]||MAP[e.key.toLowerCase()];if(k)up(k)});
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
+ b.onpointerdown=e=>{e.preventDefault();down(k)};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>up(k)});
+cv.onpointerdown=e=>{const x=(e.offsetX/cv.clientWidth)*320;
+ if(st=='doors'){sel=Math.max(0,Math.min(3,Math.floor((x-6)/77)))}down('a');setTimeout(()=>up('a'),80)};
+addEventListener('blur',()=>{for(const k in K)K[k]=false});
+addEventListener('contextmenu',e=>e.preventDefault());
+
+let AC,mute=false,step=0,next=0;
+function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();next=AC.currentTime;setInterval(music,50)}if(AC.state=='suspended')AC.resume()}
+function tone(m,at,d,v,type='square'){if(!AC||mute)return;const o=AC.createOscillator(),n=AC.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);
+ n.gain.setValueAtTime(v,at);n.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(n).connect(AC.destination);o.start(at);o.stop(at+d)}
+const MEL=[74,0,77,74,71,0,67,69,72,0,76,72,69,0,65,0,74,74,77,79,77,74,71,0,69,71,72,69,67,0,0,0],BASS=[43,41,43,43];
+function music(){if(next<AC.currentTime)next=AC.currentTime;while(next<AC.currentTime+.2){const k=step%8,m=MEL[step%32],b=BASS[Math.floor(step/8)%4];
+ if(m)tone(m,next,.22,.04);if([0,3,4,7].includes(k))tone(b+(k==3||k==7?7:0),next,.2,.1,'triangle');step++;next+=60/112/2}}
+function sfx(a){if(AC)a.forEach((m,i)=>tone(m,AC.currentTime+i*.08,.14,.09))}
+document.getElementById('som').onclick=e=>{mute=!mute;e.target.textContent=mute?'✕':'♪';e.target.blur()};
+
+function R(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function T(s,x,y,sz=10,c='#f5f0e1',bg){g.font=`bold ${sz}px monospace`;g.textAlign='center';g.textBaseline='top';
+ if(bg){const w=g.measureText(s).width;R(x-w/2-3,y-2,Math.ceil(w)+6,sz+4,bg)}g.fillStyle='#0c0c14';g.fillText(s,x+1,y+1);g.fillStyle=c;g.fillText(s,x,y)}
+const YE='#ffd750',CY='#50c8e6',RE='#dc3c3c',BK='#0c0c14';
+function esdras(x,y){R(x-5,y-10,4,10,'#191c26');R(x+1,y-10,4,10,'#191c26');R(x-8,y-25,16,16,'#2c303e');R(x-2,y-25,4,9,'#f5f0e1');
+ R(x-11,y-24,3,13,'#2c303e');R(x+8,y-24,3,13,'#2c303e');g.drawImage(face,Math.round(x-8),Math.round(y-44))}
+function girl(x,y,c){R(x-8,y-34,16,18,'#fad450');R(x-5,y-10,4,10,'#ebbe9b');R(x+1,y-10,4,10,'#ebbe9b');R(x-6,y-24,12,16,c);
+ R(x-5,y-34,10,10,'#ebbe9b');R(x-6,y-37,12,5,'#fad450');R(x-3,y-30,2,2,BK);R(x+2,y-30,2,2,BK)}
+function book(x,y,c='#aa2828'){R(x-6,y-8,13,16,c);R(x-4,y-7,1,14,YE);R(x-1,y-3,6,1,YE);R(x+2,y-3,1,7,YE)}
+function tag(s,x,y){g.font='bold 9px monospace';const w=Math.ceil(g.measureText(s).width)+8;R(x-w/2,y-7,w,14,RE);T(s,x,y-5,9)}
+
+let st='title',t=0,score=0,lives=3,msg='',mt=0,inv=0,S={},sel=0;
+function say(m,d=90){msg=m;mt=d}
+function go(s){st=s;t=0;msg='';mt=0;inv=60;S={x:30,y:210,h:0,v:0};
+ if(s=='cafe')S.girls=[170,270,370];
+ if(s=='work'){S.x=160;S.items=[];S.got=0}
+ if(s=='ladder'){S.f=0;S.climb=0;S.box=[{x:200,d:-1},{x:120,d:1},{x:200,d:-1},{x:-99,d:0}]}
+ if(s=='doors'){S.right=Math.floor(Math.random()*4);S.open=[];sel=0;S.done=0}
+ if(s=='room'){S.x=160;S.books=[30,70,110,210,250,290].map(x=>({x,c:'#aa2828'}));S.pc=[{x:50,n:'O ALQUIMISTA'},{x:135,n:'BRIDA'},{x:270,n:'O DIÁRIO DE UM MAGO'}]}}
+function reset(){score=0;lives=3;go('story')}
+function hit(){if(inv>0)return;lives--;inv=90;sfx([60,55,49,43]);say('-1 VIDA!',60);if(lives<=0)go('over')}
+function walk(v=1.6){if(K.left)S.x-=v;if(K.right)S.x+=v;S.x=Math.max(12,Math.min(308,S.x))}
+function jump(){if((P.a||P.up)&&S.h==0){S.v=4.2;sfx([67,79])}if(S.v||S.h){S.h+=S.v;S.v-=.22;if(S.h<=0){S.h=0;S.v=0}}}
+
+const U={
+ title(){if(P.a)reset()},
+ story(){if(P.a&&t>20)go('cafe')},
+ cafe(){if(t<240){if(P.a&&t>15)t=240;return}walk();jump();S.girls=S.girls.map(x=>x<-20?340:x-.6);
+  if(S.girls.some(x=>Math.abs(x-S.x)<11&&S.h<22))hit();if(st=='cafe'&&S.x>=300){score+=500;sfx([60,67,72,79]);go('work')}},
+ work(){walk(2);if(t%45==0){const b=(t/45)%2==1;S.items.push({x:20+Math.random()*280,y:20,b,n:['PRAZO','E-MAIL','REUNIÃO','PETIÇÃO','AUDIÊNCIA','ARTIGO'][Math.floor(Math.random()*6)]})}
+  S.items=S.items.filter(o=>{o.y+=1.4;if(Math.abs(o.x-S.x)<(o.b?15:22)&&o.y>172&&o.y<210){if(o.b){S.got++;score+=100;sfx([72,79]);return false}if(inv<=0){hit();return false}}return o.y<212});
+  if(st=='work'&&S.got>=8)go('ladder')},
+ ladder(){const L=[250,60,250],ys=[210,165,120,75];
+  if(S.climb){S.y-=1.2;if(S.y<=ys[S.f+1]){S.f++;S.climb=0;S.y=ys[S.f];score+=200;inv=45;sfx([72,76])}return}
+  walk();if(S.f<3&&Math.abs(S.x-L[S.f])<10&&K.up&&S.h==0){S.climb=1;S.x=L[S.f];return}
+  if(P.a||(P.up&&Math.abs(S.x-(L[S.f]??-99))>=10))if(S.h==0){S.v=3.6;sfx([67,79])}
+  if(S.v||S.h){S.h+=S.v;S.v-=.22;if(S.h<=0){S.h=0;S.v=0}}
+  S.box.forEach((b,i)=>{b.x+=b.d*.9;if(b.x<20||b.x>300)b.d*=-1;if(i==S.f&&Math.abs(b.x-S.x)<16&&S.h<12)hit()});
+  if(st=='ladder'&&S.f==3&&S.x>285)go('doors')},
+ doors(){if(S.done){if(++S.done>100)go('room');return}
+  if(P.left)sel=(sel+3)%4;if(P.right)sel=(sel+1)%4;
+  if(P.a&&t>15&&!S.open.includes(sel)){S.open.push(sel);if(sel==S.right){S.done=1;score+=1000;sfx([72,76,79,84,88]);say('ACHOU! +1000',100)}
+   else{score=Math.max(0,score-100);sfx([50,45]);say(['ARQUIVO MORTO!','REUNIÃO SEM FIM!','SÓ BOLETOS!'][(S.open.length-1)%3])}}},
+ room(){walk(2);S.books=S.books.filter(b=>{if(Math.abs(b.x-S.x)<10){score+=200;sfx([76,83]);return false}return true});
+  S.pc=S.pc.filter(b=>{if(Math.abs(b.x-S.x)<10){score+=10;sfx([64,67]);say('Paulo Coelho?! É brincadeira do Fábio!',130);return false}return true});
+  if(!S.books.length){sfx([84,78,84,78]);go('end')}},
+ end(){if(P.a&&t>240)go('over')},
+ over(){if(P.a&&t>45)go('title')}
+};
+function hud(l){R(0,0,320,17,BK);T('PONTOS '+String(score).padStart(5,'0'),48,4);T(l,165,4,10,CY);T('VIDAS '+lives,280,4);R(0,17,320,2,YE)}
+function cap(s){R(0,215,320,25,BK);R(0,215,320,2,YE);T(s,160,223,9,YE)}
+function hero(y=S.y){if(inv<=0||(t>>2)%2)esdras(S.x,y-S.h)}
+const D={
+ title(){T('ESDRAS',160,10,28,YE);T('NÃO VAI PARA CASA',160,42,22,CY);R(130,72,60,76,YE);R(132,74,56,72,BK);g.drawImage(big,132,74);
+  T('Mestre e doutorando em Direito',160,156);if((t>>5)%2==0)T('▶ APERTE A',160,180,14,RE);T('Dev: Fábio Wlademir @fabiowlademirrs',160,210,9,CY);T('Uma homenagem a Esdras • 2026',160,224,9)},
+ story(){['ESDRAS veio do CEARÁ.','Advogado, Mestre e','doutorando em Direito.','Gerente do grupo de pesquisa','TEORIA DO DIREITO.','Estuda e trabalha muito!','Só queria voltar pra casa...'].forEach((l,i)=>T(l,160,25+i*19,12,i==6?YE:undefined));
+  T('◀ ▶ andar   ▲ subir   A pular/abrir',160,180,9,CY);T('APERTE A',160,205,12,RE)},
+ cafe(){R(0,0,320,215,'#6eb4dc');R(0,40,320,140,'#a55537');R(0,180,320,35,'#968773');T('FLORINDAS CAFÉ',110,60,14,YE,'#5a2d23');
+  R(282,110,38,100,'#2d1e19');T('BLOCO E',290,96,10,undefined,BK);S.girls.forEach((x,i)=>girl(x,210,['#be46aa','#4696be','#dc5a5a'][i]));hero();
+  if(t<240){const [s,x]=[['Oi, doutor!',150],['Toma um café?',235],['Tenho um PRAZO!',80]][Math.floor(t/80)];T(s,x,150,11,undefined,'#1e1e32');T('A = pular fala',160,100,9,undefined,BK)}
+  else S.girls.forEach((x,i)=>{if(x<S.x-12&&x>40&&x<290)T(['Volta, Esdras!','E o café?','Doutor, espere!'][i],x,150-i*13,9,undefined,'#1e1e32')});
+  hud('FASE 1');cap('Pule as 3 loiras e entre no Bloco E!')},
+ work(){R(0,0,320,215,'#191e37');for(let x=8;x<320;x+=40)R(x,30,22,120,'#232d50');R(0,195,320,20,'#645041');S.y=195;
+  S.items.forEach(o=>o.b?book(o.x,o.y):tag(o.n,o.x,o.y));hero();hud('FASE 2');cap(`Pegue livros ${S.got}/8 e fuja do trabalho!`)},
+ ladder(){R(0,0,320,215,'#3c2d2d');[210,165,120,75].forEach((y,i)=>{R(0,y,320,5,'#d7b982');T(i+1+'º',10,y-14,10,YE)});
+  [[250,165],[60,120],[250,75]].forEach(([x,y])=>{R(x-9,y,2,45,YE);R(x+8,y,2,45,YE);for(let k=4;k<45;k+=7)R(x-9,y+k,19,2,YE)});
+  S.box.forEach((b,i)=>i<3&&tag('PRAZO',b.x,[210,165,120][i]-7));T('SALAS ▶',288,40,10,CY);hero();hud('FASE 3');cap('Escada: segure ▲  •  Pule os prazos: A')},
+ doors(){R(0,0,320,215,'#beaa87');R(0,170,320,45,'#6e503c');T('ONDE ESDRAS SE ESCONDEU?',160,30,12,undefined,BK);
+  for(let i=0;i<4;i++){const x=45+i*77,o=S.open.includes(i);R(x-27,66,54,104,'#462d1e');R(x-23,70,46,100,o?(i==S.right?'#fae696':'#140f0f'):'#8c5a37');
+   if(!o)R(x+12,120,5,5,YE);else if(i==S.right)esdras(x,168);T('40'+(i+1),x,50,12,YE,BK)}
+  const x=45+sel*77;R(x-6,176,13,4,RE);R(x-3,173,7,3,RE);hud('4º ANDAR');cap('◀ ▶ escolha a sala  •  A abre')},
+ room(){R(0,0,320,215,'#64463c');R(0,175,320,40,'#825f41');R(10,28,300,76,'#46281a');
+  for(let r=0;r<2;r++)for(let i=0;i<29;i++)R(16+i*10,32+r*38+i*3%7,9,32-i*3%7,['#aa2828','#285a8c','#327846','#b48c32','#6e3c82'][(i+r*2)%5]);
+  girl(18,196,'#be46aa');girl(302,196,'#4696be');S.books.forEach(b=>book(b.x,200));S.pc.forEach((b,i)=>{book(b.x,200,'#be781e');T(b.n,[60,150,250][i],112+i*13,8,undefined,'#1e5a6e')});
+  S.y=210;inv=0;hero();if(mt<=0)T(['Meu tesouro: LIVROS DE DIREITO!','Professor, só mais um capítulo!','Depois desse eu vou pra casa...','Só mais este artigo!'][Math.floor(t/150)%4],160,154,10,undefined,'#1e1e32');hud('SALA '+(400+1+S.right));cap('Junte o tesouro: os livros de Direito!')},
+ end(){R(0,0,320,215,'#141432');R(0,190,320,25,'#505059');S.x=150;esdras(150,190);
+  const y=Math.max(20,160-Math.max(0,t-120));R(220,y,70,15,'#f5f0e1');R(222,y-14,12,14,RE);for(let i=0;i<6;i++)R(238+i*8,y+4,4,4,CY);
+  T('✈ FORTALEZA - CE',70,35,11,CY);if(t>90)T('NOVA INTIMAÇÃO!',160,75,20,YE,RE);if(t>160)T('Prazo: AMANHÃ',160,110,12,undefined,BK);hud('FINAL');cap(t>240?'O voo partiu sem ele. APERTE A':'Enfim, rumo ao Ceará?')},
+ over(){T(lives>0?'MISSÃO CUMPRIDA?':'GAME OVER',160,10,20,RE);T('ESDRAS NÃO VAI PARA CASA',160,38,13,YE);T('PONTOS: '+score,160,58,11,CY);
+  T('Desenvolvido por Fábio Wlademir',160,82);T('@fabiowlademirrs',160,96);R(25,114,270,1,YE);T('OBSERVAÇÃO',160,122,11,RE);
+  ['Esdras não é leitor habitual de','Paulo Coelho: é uma brincadeira','de Fábio Wlademir.','Obra de ficção e humor,','sem finalidade publicitária.'].forEach((l,i)=>T(l,160,138+i*14));T('A = jogar de novo',160,218,10,YE)}
+};
+function tick(){t++;if(inv>0)inv--;if(mt>0)mt--;U[st]();for(const k in P)delete P[k]}
+let last=performance.now(),acc=0;
+function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){tick();acc-=1000/60}
+ g.fillStyle=BK;g.fillRect(0,0,320,240);D[st]();if(mt>0)T(msg,160,190,msg.length>20?9:16,YE,BK);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
