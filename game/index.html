@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradoxos do Sistema: Teoria do Direito & Autopoiese — CNPq / PPGD UNISINOS</title>
+  <!-- ==========================================================================
+       CRÉDITOS & AUTORIA DO CÓDIGO (DESIGN & DESENVOLVIMENTO)
+       Projeto: Paradoxos do Sistema: Teoria do Direito & Autopoiese
+       Grupo de Pesquisa: Teoria do Direito (Certificado CNPq · PPGD UNISINOS)
+       Gerência do Grupo: Esdras (Gestão Acadêmica)
+       Coordenação / Referência Doutrinária: Prof. Dr. Leonel Severo Rocha
+       Design & Desenvolvimento: Fábio Wlademir
+       Perfil: Profissional de TI (Suporte NOC / SOC), graduando em Direito,
+               ex-aluno da disciplina Teoria do Direito e voluntário do
+               Grupo de Pesquisas Teoria do Direito.
+       Site Oficial: https://teoriadodireito.github.io/
+       Livraria do Grupo: https://teoriadodireito.github.io/livraria.html
+       Copyright: © 2026 / 2027 Todos os direitos reservados.
+       ========================================================================== -->
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & PALETA ACADÊMICA (AZUL-MARINHO, ÂMBAR/DOURADO & PERGAMINHO)
+       ========================================================================== */
+    :root {
+      --navy-950: #081120;
+      --navy-900: #0f1e36;
+      --navy-800: #172c4d;
+      --navy-700: #223e6b;
+      --gold-600: #b47b22;
+      --gold-500: #d49a35;
+      --gold-400: #eab856;
+      --gold-100: #fdf5e4;
+      --parchment-50: #fcfaf5;
+      --parchment-100: #f6f1e6;
+      --parchment-200: #ebe2cf;
+      --ink-900: #1a202c;
+      --ink-700: #334155;
+      --ink-500: #64748b;
+      --emerald-600: #15803d;
+      --crimson-600: #b91c1c;
+      --indigo-600: #4338ca;
+      --teal-600: #0f766e;
+
+      --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      --shadow-sm: 0 2px 6px rgba(8, 17, 32, 0.08);
+      --shadow-md: 0 8px 24px rgba(8, 17, 32, 0.14);
+      --shadow-lg: 0 16px 40px rgba(8, 17, 32, 0.24);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, var(--navy-800), var(--navy-950) 75%);
+      color: var(--ink-900);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       HEADER INSTITUCIONAL
+       ========================================================================== */
+    .top-banner {
+      background: rgba(8, 17, 32, 0.85);
+      border-bottom: 1px solid rgba(212, 154, 53, 0.35);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--parchment-100);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .crest-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-950);
+      font-weight: bold;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      box-shadow: 0 0 12px rgba(212, 154, 53, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--gold-400);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      letter-spacing: 0.03em;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .step-pill {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .step-pill.active {
+      background: rgba(212, 154, 53, 0.2);
+      color: var(--gold-400);
+      border-color: var(--gold-500);
+      font-weight: 600;
+    }
+
+    .step-pill.completed {
+      color: #86efac;
+      background: rgba(21, 128, 61, 0.2);
+    }
+
+    /* ==========================================================================
+       CONTAINER PRINCIPAL E GERENCIAMENTO DE TELAS
+       ========================================================================== */
+    .app-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .parchment-card {
+      background: var(--parchment-50);
+      border: 1px solid var(--parchment-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .parchment-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+    }
+
+    /* ==========================================================================
+       TELA 1: BOAS-VINDAS & CRIADOR DE AVATAR
+       ========================================================================== */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--parchment-200);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: var(--navy-900);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--ink-700);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .creator-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Palco do Avatar */
+    .avatar-stage {
+      background: linear-gradient(160deg, var(--navy-900), var(--navy-800));
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--parchment-50);
+      border: 2px solid var(--gold-600);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 84px;
+    }
+
+    .avatar-frame {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #2b4c7e, #0d1a30);
+      border: 4px solid var(--gold-400);
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .badge-preview-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--gold-400);
+      margin-bottom: 0.25rem;
+      word-break: break-word;
+    }
+
+    .badge-preview-line {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-cnpq-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-500);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .manager-callout {
+      margin-top: 0.85rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 154, 53, 0.35);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      text-align: left;
+    }
+
+    .manager-callout strong {
+      color: var(--gold-400);
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Painel do Quadro Acadêmico do Grupo (Egressos, Orientandos e IC) */
+    .roster-panel {
+      margin-top: 1.75rem;
+      background: var(--parchment-100);
+      border: 1px solid var(--parchment-200);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+    }
+
+    .roster-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .roster-header h3 {
+      font-family: var(--font-serif);
+      color: var(--navy-900);
+      font-size: 1.15rem;
+    }
+
+    .roster-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .member-card {
+      background: #ffffff;
+      border: 1px solid var(--parchment-200);
+      border-left: 4px solid var(--navy-800);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .member-role-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold-600);
+    }
+
+    .member-card strong {
+      font-family: var(--font-serif);
+      color: var(--navy-900);
+      font-size: 0.96rem;
+    }
+
+    .member-card span {
+      font-size: 0.8rem;
+      color: var(--ink-700);
+    }
+
+    .member-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+
+    .mini-btn {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--navy-800);
+      background: var(--parchment-50);
+      color: var(--navy-900);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mini-btn:hover {
+      background: var(--navy-900);
+      color: var(--gold-400);
+    }
+
+    .roster-form {
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 1.2fr auto;
+      gap: 0.6rem;
+      align-items: center;
+      background: #ffffff;
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--parchment-200);
+    }
+
+    @media (max-width: 820px) {
+      .roster-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Controles do Criador */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      background: var(--parchment-100);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--parchment-200);
+    }
+
+    .form-group label.section-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: var(--navy-900);
+      margin-bottom: 0.6rem;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--ink-900);
+      transition: var(--transition);
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--gold-600);
+      box-shadow: 0 0 0 3px rgba(212, 154, 53, 0.2);
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .color-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.selected {
+      box-shadow: 0 0 0 3px var(--navy-900), 0 0 0 5px var(--gold-500);
+      transform: scale(1.12);
+    }
+
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink-700);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--navy-700);
+      background: #f8fafc;
+    }
+
+    .pill-btn.selected {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      border-color: var(--navy-900);
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--gold-400);
+      border: 1px solid var(--gold-500);
+      padding: 1rem 1.75rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(8, 17, 32, 0.28);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+    }
+
+    /* ==========================================================================
+       TELA 2: O DILEMA TEÓRICO & CONSULTA AOS MESTRES
+       ========================================================================== */
+    .hud-bar {
+      background: var(--navy-900);
+      border: 1px solid rgba(212, 154, 53, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      color: var(--parchment-50);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 820px) {
+      .hud-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hud-researcher {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .hud-avatar-mini {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-400);
+      background: #172c4d;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hud-researcher-info strong {
+      display: block;
+      font-family: var(--font-serif);
+      color: var(--gold-400);
+      font-size: 1.02rem;
+    }
+
+    .hud-researcher-info span {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+      color: #e2e8f0;
+    }
+
+    .metric-header span:last-child {
+      font-weight: bold;
+      color: var(--gold-400);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease, background-color 0.3s ease;
+    }
+
+    /* Bloco de Introdução do Prof. Leonel Severo Rocha */
+    .mentor-briefing {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1.35rem;
+      background: linear-gradient(to right, var(--gold-100), var(--parchment-50));
+      border: 1px solid #e5c98b;
+      border-left: 5px solid var(--gold-600);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .mentor-briefing {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .mentor-portrait {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 3px solid var(--gold-600);
+      background: var(--navy-900);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mentor-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-600);
+      margin-bottom: 0.25rem;
+    }
+
+    .mentor-briefing h2 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--navy-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .mentor-briefing p {
+      font-size: 0.95rem;
+      color: var(--ink-700);
+      margin-bottom: 0.6rem;
+    }
+
+    .case-dossier {
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .case-dossier strong {
+      color: var(--navy-900);
+    }
+
+    /* Seção dos 4 Mestres Teóricos */
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--ink-500);
+      margin-bottom: 1rem;
+    }
+
+    .theorists-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .theorists-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .theorist-card-btn {
+      background: var(--parchment-100);
+      border: 2px solid var(--parchment-200);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .theorist-card-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theorist-card-btn.active {
+      background: #ffffff;
+      border-color: var(--theorist-color, var(--navy-900));
+      box-shadow: var(--shadow-md);
+    }
+
+    .theorist-card-btn .consulted-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .theorist-card-btn.consulted .consulted-dot {
+      background: var(--emerald-600);
+    }
+
+    .theorist-mini-svg {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 0.45rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--theorist-color, var(--navy-800));
+      background: var(--navy-900);
+    }
+
+    .theorist-card-btn h3 {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--navy-900);
+    }
+
+    .theorist-card-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-500);
+    }
+
+    .theorist-dialogue-box {
+      background: #ffffff;
+      border: 1px solid var(--parchment-200);
+      border-left: 5px solid var(--active-theorist-color, var(--navy-900));
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .dialogue-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 0.5rem;
+    }
+
+    .dialogue-header h4 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--navy-900);
+    }
+
+    .concept-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--parchment-100);
+      color: var(--navy-800);
+      border: 1px solid var(--parchment-200);
+    }
+
+    .dialogue-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-900);
+      margin-bottom: 0.65rem;
+      line-height: 1.65;
+    }
+
+    .dialogue-analysis {
+      font-size: 0.88rem;
+      color: var(--ink-700);
+      background: var(--parchment-50);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+    }
+
+    /* Opções de Decisão */
+    .decisions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 760px) {
+      .decisions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .decision-btn {
+      text-align: left;
+      background: var(--parchment-100);
+      border: 2px solid var(--parchment-200);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .decision-btn:hover {
+      background: #ffffff;
+      border-color: var(--gold-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .decision-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-600);
+    }
+
+    .decision-title {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: bold;
+      color: var(--navy-900);
+    }
+
+    .decision-desc {
+      font-size: 0.88rem;
+      color: var(--ink-700);
+    }
+
+    /* ==========================================================================
+       TELA 3: PARECER FINAL & SÍNTESE EPISTEMOLÓGICA
+       ========================================================================== */
+    .verdict-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
+    }
+
+    .portraits-duet {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 1.25rem 0;
+      flex-wrap: wrap;
+    }
+
+    .duet-person {
+      text-align: center;
+    }
+
+    .duet-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-500);
+      background: var(--navy-900);
+      overflow: hidden;
+      margin: 0 auto 0.45rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .duet-person span {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: bold;
+      font-size: 0.92rem;
+      color: var(--navy-900);
+    }
+
+    .duet-person small {
+      font-size: 0.78rem;
+      color: var(--ink-500);
+    }
+
+    .synthesis-box {
+      background: #ffffff;
+      border: 1px solid var(--parchment-200);
+      border-left: 5px solid var(--navy-900);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .synthesis-box h3 {
+      font-family: var(--font-serif);
+      color: var(--navy-900);
+      margin-bottom: 0.65rem;
+      font-size: 1.18rem;
+    }
+
+    .synthesis-box p {
+      font-size: 0.96rem;
+      color: var(--ink-700);
+      margin-bottom: 0.85rem;
+    }
+
+    .biblio-card {
+      background: var(--navy-900);
+      color: var(--parchment-100);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid var(--gold-600);
+      margin-bottom: 1.5rem;
+    }
+
+    .biblio-card h4 {
+      font-family: var(--font-serif);
+      color: var(--gold-400);
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    .biblio-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .biblio-list li {
+      padding-left: 1rem;
+      border-left: 2px solid var(--gold-500);
+      color: #e2e8f0;
+    }
+
+    .biblio-links {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .biblio-links a {
+      color: var(--gold-400);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(212, 154, 53, 0.5);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .biblio-links a:hover {
+      background: rgba(212, 154, 53, 0.16);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .secondary-btn {
+      background: var(--parchment-100);
+      color: var(--navy-900);
+      border: 1px solid var(--navy-800);
+      padding: 0.9rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-serif);
+      font-weight: bold;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: var(--transition);
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .secondary-btn:hover {
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    footer {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      margin-top: 2.25rem;
+      padding: 1.35rem 1.25rem;
+      background: rgba(8, 17, 32, 0.78);
+      border-top: 1px solid rgba(212, 154, 53, 0.35);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-serif);
+      color: var(--gold-400);
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    .footer-links a {
+      color: var(--gold-400);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="top-banner">
+    <div class="brand-badge">
+      <div class="crest-icon">§</div>
+      <div class="brand-text">
+        <h1>Paradoxos do Sistema</h1>
+        <span>Grupo de Estudos em Teoria do Direito • CNPq / UNISINOS</span>
+      </div>
+    </div>
+
+    <nav class="step-indicator" aria-label="Progresso da Simulação">
+      <div class="step-pill active" id="pill-step-1">1. Pesquisador(a)</div>
+      <div class="step-pill" id="pill-step-2">2. Dilema Sistêmico</div>
+      <div class="step-pill" id="pill-step-3">3. Parecer Final</div>
+    </nav>
+  </header>
+
+  <main class="app-container">
+
+    <!-- ======================================================================
+         TELA 1: BOAS-VINDAS & CRIADOR DE AVATAR DO PESQUISADOR
+         ====================================================================== -->
+    <section id="screen-1" class="screen active">
+      <div class="parchment-card">
+        <div class="hero-header">
+          <div class="hero-kicker">Protótipo Acadêmico Interativo • CNPq / UNISINOS</div>
+          <h2 class="hero-title">Paradoxos do Sistema: Teoria do Direito &amp; Autopoiese</h2>
+          <p class="hero-subtitle">
+            Homenagem à produção intelectual do <strong>Prof. Dr. Leonel Severo Rocha</strong>. Configure seu perfil de pesquisador(a) e enfrente um caso constitucional dialogando com <strong>Kelsen, Bobbio, Dworkin e Luhmann</strong>.
+          </p>
+        </div>
+
+        <div class="creator-grid">
+          <!-- Palco Visual do Avatar -->
+          <aside class="avatar-stage">
+            <div class="avatar-frame" id="avatar-preview-container" aria-label="Pré-visualização do Avatar do Pesquisador">
+              <!-- SVG gerado dinamicamente via JS -->
+            </div>
+            <div class="badge-preview-name" id="preview-name">Pesquisador(a) UNISINOS</div>
+            <div class="badge-preview-line" id="preview-line">Teoria dos Sistemas Autopoiéticos</div>
+            <div class="badge-cnpq-tag">Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS</div>
+            <div class="manager-callout">
+              <strong>Gerência do Grupo: Esdras</strong>
+              Coordenação operacional, atas e acolhimento de orientandos e Iniciação Científica (IC).
+            </div>
+          </aside>
+
+          <!-- Painel de Customização -->
+          <div class="controls-panel">
+            <div class="form-group">
+              <div class="input-row">
+                <div>
+                  <label class="section-label" for="researcher-name">Nome do(a) Pesquisador(a)</label>
+                  <input type="text" id="researcher-name" placeholder="Ex: Dra. Helena Martins / João Silva" maxlength="38" />
+                </div>
+                <div>
+                  <label class="section-label" for="research-line">Vínculo / Linha de Pesquisa</label>
+                  <select id="research-line">
+                    <option value="Iniciação Científica (Graduação) · Sistemas Autopoiéticos">Iniciação Científica (Graduação) · Sistemas Autopoiéticos</option>
+                    <option value="Mestrando(a) Orientando(a) · Teoria dos Sistemas">Mestrando(a) Orientando(a) · Teoria dos Sistemas</option>
+                    <option value="Doutorando(a) Orientando(a) · Epistemologia Jurídica">Doutorando(a) Orientando(a) · Epistemologia Jurídica</option>
+                    <option value="Egresso(a) Mestre/Doutor(a) · Hermenêutica e Autopoiese">Egresso(a) Mestre/Doutor(a) · Hermenêutica e Autopoiese</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tom de Pele -->
+            <div class="form-group">
+              <label class="section-label">Tom de Pele</label>
+              <div class="swatch-row" id="skin-swatches"></div>
+            </div>
+
+            <!-- Cabelo: Estilo e Cor -->
+            <div class="form-group">
+              <label class="section-label">Estilo e Cor do Cabelo</label>
+              <div class="option-pills" id="hair-styles" style="margin-bottom: 0.75rem;"></div>
+              <div class="swatch-row" id="hair-colors"></div>
+            </div>
+
+            <!-- Óculos -->
+            <div class="form-group">
+              <label class="section-label">Óculos</label>
+              <div class="option-pills" id="glasses-options"></div>
+            </div>
+
+            <!-- Vestimenta Acadêmica -->
+            <div class="form-group">
+              <label class="section-label">Vestimenta Acadêmica</label>
+              <div class="option-pills" id="outfit-options"></div>
+            </div>
+
+            <!-- Acessório de Pesquisa -->
+            <div class="form-group">
+              <label class="section-label">Artefato de Pesquisa</label>
+              <div class="option-pills" id="accessory-options"></div>
+            </div>
+
+            <button type="button" class="primary-btn" id="btn-start-game">
+              Ingressar no Grupo de Estudos &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel Editável de Membros do Grupo (Egressos, Orientandos e IC) -->
+        <section class="roster-panel" aria-label="Quadro Acadêmico do Grupo">
+          <div class="roster-header">
+            <div>
+              <h3>Quadro Acadêmico do Grupo · PPGD UNISINOS (CNPq)</h3>
+              <p class="section-sub" style="margin-bottom:0;">
+                Espaço para orientados (mestres/doutores), orientandos (mestres/doutores) e iniciação científica (graduandos). Salvo localmente no navegador.
+              </p>
+            </div>
+            <div class="roster-filters" id="roster-filters">
+              <button type="button" class="pill-btn selected" data-filter="all">Todos</button>
+              <button type="button" class="pill-btn" data-filter="ic">Iniciação Científica</button>
+              <button type="button" class="pill-btn" data-filter="orientandos">Orientandos (M/D)</button>
+              <button type="button" class="pill-btn" data-filter="orientados">Orientados (M/D)</button>
+            </div>
+          </div>
+
+          <div class="roster-grid" id="roster-grid"></div>
+
+          <form class="roster-form" id="roster-form">
+            <input type="text" id="member-name" placeholder="Nome do(a) pesquisador(a)" required />
+            <select id="member-category">
+              <option value="ic">Iniciação Científica (Graduando)</option>
+              <option value="orientandos">Orientando(a) (Mestre/Doutor)</option>
+              <option value="orientados">Orientado(a) (Mestre/Doutor)</option>
+            </select>
+            <input type="text" id="member-topic" placeholder="Tema / Linha (ex: Autopoiese e IA)" required />
+            <button type="submit" class="mini-btn" style="padding:0.7rem 1rem;">+ Adicionar</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 2: O DILEMA TEÓRICO — "O CASO DO ALGORITMO CONSTITUCIONAL"
+         ====================================================================== -->
+    <section id="screen-2" class="screen">
+      <!-- HUD Superior com Avatar e Indicadores Sistêmicos -->
+      <div class="hud-bar">
+        <div class="hud-researcher">
+          <div class="hud-avatar-mini" id="hud-avatar"></div>
+          <div class="hud-researcher-info">
+            <strong id="hud-name">Pesquisador(a)</strong>
+            <span id="hud-line">Linha de Pesquisa</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-header">
+              <span>Autonomia do Direito</span>
+              <span id="val-autonomy">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bar-autonomy" style="width: 50%; background: #eab856;"></div>
+            </div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-header">
+              <span>Coerência Normativa</span>
+              <span id="val-coherence">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bar-coherence" style="width: 50%; background: #38bdf8;"></div>
+            </div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-header">
+              <span>Abertura Cognitiva</span>
+              <span id="val-openness">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bar-openness" style="width: 50%; background: #4ade80;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="parchment-card">
+        <!-- Briefing do Prof. Leonel Severo Rocha -->
+        <div class="mentor-briefing">
+          <div class="mentor-portrait" id="leonel-portrait-box"></div>
+          <div>
+            <div class="mentor-tag">Coordenação do Grupo • Prof. Dr. Leonel Severo Rocha</div>
+            <h2>Caso I: O Paradoxo do Algoritmo Constitucional</h2>
+            <p>
+              "Bem-vindo(a) ao nosso seminário na UNISINOS. Como discutimos em <em>Epistemologia Jurídica e Democracia</em> e <em>Observando a Autopoiese</em>, o Direito moderno precisa operar sob seu próprio código binário (<strong>Direito / Não-Direito</strong>), sem ser colonizado pela lógica da Economia ou da Política."
+            </p>
+            <div class="case-dossier">
+              <strong>O Fato Jurídico:</strong> Um Tribunal Estadual implementou o sistema de IA <em>"Aequitas-Econ"</em> para julgar tutelas de urgência de medicamentos de alto custo. Amparado por uma Portaria Administrativa de contingenciamento fiscal, o algoritmo passou a indeferir automaticamente liminares sempre que o custo do fármaco ultrapassa o teto trimestral da Secretaria de Saúde — substituindo o juízo jurídico pelo cálculo econômico (<strong>Ter / Não-Ter</strong>). O caso chegou ao Plenário. Como você fundamenta seu parecer?
+            </div>
+          </div>
+        </div>
+
+        <!-- Consulta aos 4 Mestres Teóricos -->
+        <h3 class="section-heading">1. Consultoria Teórica (Clique nos autores para ouvir seus pareceres)</h3>
+        <p class="section-sub">Analise como cada matriz da Teoria do Direito observa a colisão entre o algoritmo orçamentário e o direito fundamental à saúde.</p>
+
+        <div class="theorists-tabs" id="theorists-tabs">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <div class="theorist-dialogue-box" id="theorist-dialogue-box">
+          <!-- Conteúdo dinâmico do teórico selecionado -->
+        </div>
+
+        <!-- Tomada de Decisão -->
+        <h3 class="section-heading">2. Proferir Voto / Parecer Fundamentado</h3>
+        <p class="section-sub">Escolha a fundamentação teórica que guiará a decisão do colegiado:</p>
+
+        <div class="decisions-grid" id="decisions-grid">
+          <!-- Opções de voto renderizadas via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 3: PARECER FINAL & SÍNTESE EPISTEMOLÓGICA
+         ====================================================================== -->
+    <section id="screen-3" class="screen">
+      <div class="parchment-card">
+        <div class="verdict-header">
+          <div class="verdict-badge" id="verdict-badge">Diagnóstico Sistêmico</div>
+          <h2 class="hero-title" id="verdict-title">Resultado da Deliberação</h2>
+        </div>
+
+        <div class="portraits-duet">
+          <div class="duet-person">
+            <div class="duet-avatar" id="final-player-avatar"></div>
+            <span id="final-player-name">Pesquisador(a)</span>
+            <small id="final-player-line">Linha de Pesquisa</small>
+          </div>
+          <div style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold-600); font-weight: bold;">
+            &harr;
+          </div>
+          <div class="duet-person">
+            <div class="duet-avatar" id="final-leonel-avatar"></div>
+            <span>Prof. Leonel Severo Rocha</span>
+            <small>Coordenador • CNPq / UNISINOS</small>
+          </div>
+        </div>
+
+        <!-- Indicadores Finais Resumidos -->
+        <div class="metrics-grid" style="margin-bottom: 1.5rem; background: var(--navy-900); padding: 1rem; border-radius: 12px;">
+          <div class="metric-box">
+            <div class="metric-header">
+              <span>Autonomia do Direito</span>
+              <span id="final-val-autonomy">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="final-bar-autonomy" style="width: 50%; background: #eab856;"></div>
+            </div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-header">
+              <span>Coerência Normativa</span>
+              <span id="final-val-coherence">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="final-bar-coherence" style="width: 50%; background: #38bdf8;"></div>
+            </div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-header">
+              <span>Abertura Cognitiva</span>
+              <span id="final-val-openness">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="final-bar-openness" style="width: 50%; background: #4ade80;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="synthesis-box" id="synthesis-content">
+          <!-- Parecer analítico do Prof. Leonel -->
+        </div>
+
+        <div class="biblio-card">
+          <h4>Livraria &amp; Referências Bibliográficas — Grupo Teoria do Direito</h4>
+          <ul class="biblio-list" id="biblio-list">
+            <!-- Referências dinâmicas -->
+          </ul>
+          <div class="biblio-links">
+            <a href="https://teoriadodireito.github.io/" target="_blank" rel="noopener noreferrer">Site Oficial · Teoria do Direito</a>
+            <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener noreferrer">Acessar Livraria do Grupo</a>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="secondary-btn" id="btn-edit-avatar">
+            &larr; Editar Avatar do Pesquisador
+          </button>
+          <button type="button" class="primary-btn" id="btn-replay-case" style="flex: 1.4;">
+            Reavaliar o Caso com Outra Matriz Teórica &#8635;
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="#0f1e36" stroke="#d49a35" stroke-width="2.5" />
+          <text x="18" y="23" text-anchor="middle" fill="#eab856" font-family="Georgia, serif" font-size="16" font-weight="bold">§</text>
+        </svg>
+        <span>Teoria do Direito</span>
+      </div>
+      <div>Grupo de Pesquisa certificado pelo CNPq · PPGD UNISINOS</div>
+      <div>Design &amp; Desenvolvimento: <strong>Fábio Wlademir</strong> (TI Suporte NOC / SOC · Graduando em Direito · Voluntário do Grupo)</div>
+      <div class="footer-links">
+        <a href="https://teoriadodireito.github.io/" target="_blank" rel="noopener noreferrer">teoriadodireito.github.io</a>
+        <a href="https://teoriadodireito.github.io/livraria.html" target="_blank" rel="noopener noreferrer">Livraria do Grupo</a>
+      </div>
+      <div>© 2026 / 2027 Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       CRÉDITOS TÉCNICOS: Fábio Wlademir (Design & Desenvolvimento)
+       Profissional de TI Suporte NOC / SOC, graduando em Direito, ex-aluno da
+       disciplina Teoria do Direito e voluntário do Grupo de Pesquisas.
+       ========================================================================== */
+
+    const ROSTER_STORAGE_KEY = "unisinos_td_roster_v1";
+    const DEFAULT_ROSTER = [
+      { id: "m1", name: "Esdras", category: "orientandos", roleLabel: "Gerente do Grupo · Orientando", topic: "Gestão acadêmica, atas e mediação de pesquisa" },
+      { id: "m2", name: "Fábio Wlademir", category: "ic", roleLabel: "Iniciação Científica · Design & Dev", topic: "TI NOC/SOC, Direito, Portal e Jogos Educativos" },
+      { id: "m3", name: "Vaga Orientado(a) M/D", category: "orientados", roleLabel: "Orientado(a) Mestre/Doutor", topic: "Egressos com tese/dissertação em Autopoiese" },
+      { id: "m4", name: "Vaga IC Graduação", category: "ic", roleLabel: "Iniciação Científica (UNISINOS)", topic: "Leitura inicial de Luhmann, Kelsen, Bobbio e Dworkin" }
+    ];
+
+    /* ==========================================================================
+       ESTADO DA APLICAÇÃO & DADOS TEÓRICOS
+       ========================================================================== */
+    const state = {
+      name: "",
+      researchLine: "Iniciação Científica (Graduação) · Sistemas Autopoiéticos",
+      rosterFilter: "all",
+      avatar: {
+        skin: "#f1c27d",
+        hairStyle: "short",
+        hairColor: "#2c1e16",
+        glasses: "round",
+        outfit: "blazer",
+        accessory: "book"
+      },
+      metrics: {
+        autonomy: 50,
+        coherence: 50,
+        openness: 50
+      },
+      activeTheorist: "kelsen",
+      consultedTheorists: new Set(["kelsen"]),
+      selectedDecision: null
+    };
+
+    const CUSTOMIZATION_OPTIONS = {
+      skins: [
+        { id: "s1", label: "Claro Rosado", hex: "#ffdbac" },
+        { id: "s2", label: "Claro Dourado", hex: "#f1c27d" },
+        { id: "s3", label: "Pardo Médio", hex: "#c68642" },
+        { id: "s4", label: "Moreno Escuro", hex: "#8d5524" },
+        { id: "s5", label: "Retinto Profundo", hex: "#4b2c20" }
+      ],
+      hairStyles: [
+        { id: "short", label: "Curto Clássico" },
+        { id: "long", label: "Longo Liso" },
+        { id: "curly", label: "Cacheado Volumoso" },
+        { id: "bun", label: "Coque Acadêmico" },
+        { id: "bald", label: "Careca" }
+      ],
+      hairColors: [
+        { id: "hc1", label: "Castanho Escuro", hex: "#2c1e16" },
+        { id: "hc2", label: "Preto Ébano", hex: "#111827" },
+        { id: "hc3", label: "Loiro Dourado", hex: "#c59b47" },
+        { id: "hc4", label: "Ruivo Acobreado", hex: "#8c3b19" },
+        { id: "hc5", label: "Grisalho Sênior", hex: "#94a3b8" }
+      ],
+      glasses: [
+        { id: "none", label: "Sem Óculos" },
+        { id: "round", label: "Redondo Intelectual" },
+        { id: "rect", label: "Retangular Moderno" }
+      ],
+      outfits: [
+        { id: "blazer", label: "Terno / Blazer Formal" },
+        { id: "sweater", label: "Suéter Acadêmico" },
+        { id: "unisinos", label: "Camisa Casual UNISINOS" },
+        { id: "toga", label: "Toga Jurídica" }
+      ],
+      accessories: [
+        { id: "book", label: "Livro: Epistemologia Jurídica" },
+        { id: "coffee", label: "Café Expresso" },
+        { id: "laptop", label: "Notebook de Pesquisa" },
+        { id: "magnifier", label: "Lupa Hermenêutica" }
+      ]
+    };
+
+    const THEORISTS = {
+      kelsen: {
+        id: "kelsen",
+        name: "Hans Kelsen",
+        era: "Teoria Pura do Direito (1934/1960)",
+        color: "#1d4ed8",
+        concept: "Validade Formal & Norma Fundamental (Grundnorm)",
+        quote: "“A Ciência do Direito não deve misturar-se com a economia, a sociologia ou a moral. Se a Portaria que instituiu o algoritmo foi produzida por órgão competente segundo o procedimento previsto na norma superior, ela é formalmente válida; se contraria a Constituição, deve ser anulada pelo órgão jurisdicional competente por vício de hierarquia, nunca por juízos emocionais.”",
+        analysis: "Para Kelsen, o problema não é o 'cálculo econômico' em si, mas a cadeia de validade normativa (Stufenbau). Uma portaria administrativa infralegal não pode restringir um comando constitucional válido."
+      },
+      bobbio: {
+        id: "bobbio",
+        name: "Norberto Bobbio",
+        era: "Teoria do Ordenamento Jurídico (1960)",
+        color: "#0f766e",
+        concept: "Antinomias, Coerência & Era dos Direitos",
+        quote: "“Estamos diante de uma antinomia real entre uma norma orçamentária restritiva e a norma constitucional que garante o direito social à saúde. Um ordenamento jurídico exige coerência: aplica-se aqui o critério hierárquico (lex superior derogat inferiori) e a proteção substancial da pessoa humana na Era dos Direitos.”",
+        analysis: "Bobbio enxerga o sistema jurídico como um conjunto estruturado que precisa eliminar contradições internas. A automação administrativa não pode criar um subsistema incoerente com os direitos sociais."
+      },
+      dworkin: {
+        id: "dworkin",
+        name: "Ronald Dworkin",
+        era: "O Império do Direito (1986)",
+        color: "#6d28d9",
+        concept: "Direito como Integridade & Juiz Hércules",
+        quote: "“Direitos individuais são trunfos políticos contra metas coletivas utilitaristas! Um algoritmo programado para maximizar eficiência fiscal reduz princípios morais a meras políticas de custo-benefício. Como o Juiz Hércules, o julgador deve interpretar o Direito como integridade, tratando cada cidadão com igual respeito e consideração.”",
+        analysis: "Dworkin critica ferozmente a substituição da argumentação principiológica por cálculos utilitaristas ou mecânicos. Para ele, decisões judiciais exigem responsabilidade moral e coerência histórica."
+      },
+      luhmann: {
+        id: "luhmann",
+        name: "Niklas Luhmann",
+        era: "O Direito da Sociedade (1993)",
+        color: "#b45309",
+        concept: "Autopoiese, Fechamento Operacional & Corrupção Sistêmica",
+        quote: "“O sistema jurídico diferencia-se funcionalmente pelo código Direito / Não-Direito. Quando um algoritmo insere diretamente o código da Economia (Ter / Não-Ter) dentro da operação judicial, ocorre uma corrupção sistêmica (alopoiese). A Constituição é o acoplamento estrutural que filtra irritações econômicas sem destruir a autonomia do Direito.”",
+        analysis: "Luhmann explica exatamente o núcleo da reflexão de Leonel Severo Rocha: o Direito precisa de abertura cognitiva para perceber a escassez econômica, mas mantém seu fechamento operacional para decidir juridicamente."
+      }
+    };
+
+    const DECISIONS = [
+      {
+        id: "economic_efficiency",
+        tag: "Voto A • Pragmatismo Econômico / Alopoiese",
+        title: "Manter o algoritmo para preservar o equilíbrio fiscal",
+        desc: "Validar as decisões automatizadas do 'Aequitas-Econ', entendendo que a escassez orçamentária impõe limites objetivos às decisões judiciais.",
+        delta: { autonomy: -30, coherence: -15, openness: +15 },
+        verdictType: "Corrupção Sistêmica (Alopoiese)",
+        badgeBg: "#fee2e2",
+        badgeColor: "#991b1b",
+        headline: "Alerta Sistêmico: Colonização do Direito pela Economia",
+        feedback: `
+          <p><strong>Análise do Prof. Leonel Severo Rocha:</strong> Ao permitir que um algoritmo decida liminares de saúde usando exclusivamente o teto de gastos, o sistema jurídico perdeu seu <em>fechamento operacional</em>. O código <strong>Direito / Não-Direito</strong> foi substituído diretamente pelo código econômico <strong>Ter / Não-Ter</strong>.</p>
+          <p>Na perspectiva trabalhada em nosso grupo de pesquisa na UNISINOS (dialogando com Niklas Luhmann e Marcelo Neves), isso caracteriza <strong>corrupção sistêmica (alopoiese)</strong>: o Direito deixa de reproduzir suas próprias operações normativas e passa a funcionar como mero apêndice da contabilidade pública.</p>
+        `,
+        biblio: [
+          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026). Livraria do Grupo.",
+          "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito. Porto Alegre: Livraria do Advogado.",
+          "LUHMANN, Niklas. O Direito da Sociedade. São Paulo: Martins Fontes, 2016."
+        ]
+      },
+      {
+        id: "strict_kelsenian",
+        tag: "Voto B • Formalismo Normativo (Matriz Kelseniana/Bobbiana)",
+        title: "Anular a Portaria por vício de hierarquia normativa",
+        desc: "Declarar a invalidade formal da Portaria que criou o algoritmo, aplicando o critério hierárquico (lex superior) sem analisar o contexto social.",
+        delta: { autonomy: +15, coherence: +25, openness: -20 },
+        verdictType: "Positivismo Normativista Estrito",
+        badgeBg: "#dbeafe",
+        badgeColor: "#1e40af",
+        headline: "Coerência Formal Preservada, mas Baixa Abertura Cognitiva",
+        feedback: `
+          <p><strong>Análise do Prof. Leonel Severo Rocha:</strong> Sua decisão aplicou com precisão o escalonamento normativo de <strong>Hans Kelsen</strong> e os critérios de resolução de antinomias de <strong>Norberto Bobbio</strong>, protegendo a hierarquia constitucional contra uma portaria infralegal.</p>
+          <p>Contudo, sob a ótica da <em>Matriz Pragmático-Sistêmica</em>, o formalismo puro tende a fechar os olhos para a complexidade social (baixa <em>abertura cognitiva</em>). Se a decisão ignora totalmente os dilemas estruturais do SUS e o impacto sistêmico das decisões, o Direito corre o risco de produzir decisões formalmente válidas, porém socialmente ineficazes.</p>
+        `,
+        biblio: [
+          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026).",
+          "KELSEN, Hans. Teoria Pura do Direito. 8. ed. São Paulo: WMF Martins Fontes, 2009.",
+          "BOBBIO, Norberto. Teoria do Ordenamento Jurídico. 6. ed. Brasília: Editora UnB, 1995."
+        ]
+      },
+      {
+        id: "hercules_principles",
+        tag: "Voto C • Principiologismo Moral (Matriz Dworkiniana)",
+        title: "Invocar o Juiz Hércules e deferir irrestritamente por princípios",
+        desc: "Afastar qualquer critério técnico ou orçamentário em nome da dignidade moral absoluta, determinando o fornecimento imediato de qualquer fármaco pedido.",
+        delta: { autonomy: +5, coherence: +10, openness: +20 },
+        verdictType: "Ativismo Principiológico / Sobrecarga",
+        badgeBg: "#ede9fe",
+        badgeColor: "#5b21b6",
+        headline: "Força Moral dos Princípios, mas Risco de Irritação Sistêmica",
+        feedback: `
+          <p><strong>Análise do Prof. Leonel Severo Rocha:</strong> Você resgatou a importante crítica de <strong>Ronald Dworkin</strong> ao utilitarismo algorítmico: direitos fundamentais são trunfos que não podem ser reduzidos a planilhas de custo.</p>
+          <p>Porém, como alertamos em nossos estudos sobre <em>Constituição, Sistemas Sociais e Hermenêutica</em>, quando o Judiciário decide como um 'Juiz Hércules' onisciente sem observar as capacidades institucionais e os acoplamentos com o sistema de saúde pública, gera-se uma sobrecarga decisória que compromete a própria racionalidade e previsibilidade do sistema jurídico.</p>
+        `,
+        biblio: [
+          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026).",
+          "DWORKIN, Ronald. O Império do Direito. São Paulo: Martins Fontes, 2014.",
+          "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito."
+        ]
+      },
+      {
+        id: "structural_coupling",
+        tag: "Voto D • Síntese Pragmático-Sistêmica (Luhmann & Leonel)",
+        title: "Proibir decisão automática e exigir acoplamento estrutural",
+        desc: "Vedar o indeferimento algorítmico automático, garantindo a decisão jurídica individualizada, mas usando dados técnicos de saúde (CONITEC/orçamento) como irritação cognitiva qualificada.",
+        delta: { autonomy: +30, coherence: +25, openness: +25 },
+        verdictType: "Acoplamento Estrutural Bem-Sucedido",
+        badgeBg: "#dcfce7",
+        badgeColor: "#166534",
+        headline: "Equilíbrio Autopoiético: Fechamento Operacional com Abertura Cognitiva",
+        feedback: `
+          <p><strong>Análise do Prof. Leonel Severo Rocha:</strong> Excelente leitura sistêmica! Você preservou o <strong>fechamento operacional</strong> do Direito — reafirmando que a palavra final sobre o lícito/ilícito pertence à jurisdição constitucional, e não a um código econômico automatizado — ao mesmo tempo em que manteve a <strong>abertura cognitiva</strong>.</p>
+          <p>Ao transformar dados técnicos e orçamentários em <em>irritações processadas internamente</em> pelos critérios jurídicos e pela integridade constitucional (integrando as contribuições de Kelsen, Bobbio, Dworkin e Luhmann), você efetivou a Constituição como verdadeiro <strong>acoplamento estrutural</strong> entre Direito, Política e Economia.</p>
+        `,
+        biblio: [
+          "ROCHA, Leonel Severo; COSTA, Bernardo Leandro Carvalho. Teoria do Direito: Introdução Sistêmica (25 anos do grupo · 22 set. 2026).",
+          "ROCHA, Leonel Severo; SCHWARTZ, Germano; CLAM, Jean. Introdução à Teoria do Sistema Autopoiético do Direito.",
+          "LUHMANN, Niklas. O Direito da Sociedade. São Paulo: Martins Fontes, 2016."
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       GERADORES DE SVG DINÂMICO (AVATAR DO PESQUISADOR & RETRATOS DOS TEÓRICOS)
+       ========================================================================== */
+    function renderPlayerAvatarSVG(cfg) {
+      const skin = cfg.skin;
+      // Sombra sutil da pele para pescoço/orelhas
+      const neckShade = adjustColor(skin, -22);
+      const hairColor = cfg.hairColor;
+
+      // Camada de cabelo traseiro
+      let hairBack = "";
+      if (cfg.hairStyle === "long") {
+        hairBack = `<path d="M52,95 C46,145 50,185 68,195 L152,195 C170,185 174,145 168,95 Z" fill="${hairColor}" />`;
+      } else if (cfg.hairStyle === "bun") {
+        hairBack = `<circle cx="110" cy="40" r="24" fill="${hairColor}" />`;
+      } else if (cfg.hairStyle === "curly") {
+        hairBack = `
+          <circle cx="62" cy="78" r="18" fill="${hairColor}" />
+          <circle cx="158" cy="78" r="18" fill="${hairColor}" />
+          <circle cx="56" cy="105" r="17" fill="${hairColor}" />
+          <circle cx="164" cy="105" r="17" fill="${hairColor}" />
+          <circle cx="64" cy="130" r="15" fill="${hairColor}" />
+          <circle cx="156" cy="130" r="15" fill="${hairColor}" />
+        `;
+      }
+
+      // Camada de cabelo frontal
+      let hairFront = "";
+      if (cfg.hairStyle === "short") {
+        hairFront = `
+          <path d="M63,88 C62,50 85,38 110,38 C135,38 158,50 157,88 C153,70 142,60 110,62 C78,60 67,70 63,88 Z" fill="${hairColor}" />
+        `;
+      } else if (cfg.hairStyle === "long") {
+        hairFront = `
+          <path d="M62,92 C60,48 85,36 110,36 C135,36 160,48 158,92 C152,68 135,58 110,60 C85,58 68,68 62,92 Z" fill="${hairColor}" />
+        `;
+      } else if (cfg.hairStyle === "bun") {
+        hairFront = `
+          <path d="M64,88 C64,52 86,42 110,42 C134,42 156,52 156,88 C148,66 132,60 110,60 C88,60 72,66 64,88 Z" fill="${hairColor}" />
+        `;
+      } else if (cfg.hairStyle === "curly") {
+        hairFront = `
+          <circle cx="76" cy="54" r="18" fill="${hairColor}" />
+          <circle cx="98" cy="46" r="20" fill="${hairColor}" />
+          <circle cx="122" cy="46" r="20" fill="${hairColor}" />
+          <circle cx="144" cy="54" r="18" fill="${hairColor}" />
+        `;
+      }
+
+      // Vestimenta Acadêmica
+      let outfitSVG = "";
+      if (cfg.outfit === "blazer") {
+        outfitSVG = `
+          <path d="M42,215 C46,168 74,156 110,156 C146,156 174,168 178,215 Z" fill="#1e293b" />
+          <polygon points="110,158 92,162 110,210 128,162" fill="#f8fafc" />
+          <polygon points="110,166 104,175 107,210 113,210 116,175" fill="#b47b22" />
+          <path d="M90,158 L106,205 L95,212 L78,165 Z" fill="#0f172a" />
+          <path d="M130,158 L114,205 L125,212 L142,165 Z" fill="#0f172a" />
+        `;
+      } else if (cfg.outfit === "sweater") {
+        outfitSVG = `
+          <path d="M42,215 C46,168 74,156 110,156 C146,156 174,168 178,215 Z" fill="#581c2c" />
+          <path d="M90,158 L110,186 L130,158 Z" fill="#f8fafc" />
+          <path d="M90,158 L110,186 L130,158" fill="none" stroke="#3b0d19" stroke-width="3" />
+        `;
+      } else if (cfg.outfit === "unisinos") {
+        outfitSVG = `
+          <path d="M42,215 C46,168 74,156 110,156 C146,156 174,168 178,215 Z" fill="#1d4ed8" />
+          <path d="M92,157 Q110,174 128,157" fill="none" stroke="#93c5fd" stroke-width="3" />
+          <text x="110" y="192" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="bold" letter-spacing="1">UNISINOS</text>
+        `;
+      } else if (cfg.outfit === "toga") {
+        outfitSVG = `
+          <path d="M38,215 C42,165 72,154 110,154 C148,154 178,165 182,215 Z" fill="#090d16" />
+          <path d="M84,157 L110,188 L136,157" fill="none" stroke="#d49a35" stroke-width="3" />
+          <rect x="98" y="176" width="10" height="32" rx="2" fill="#ffffff" />
+          <rect x="112" y="176" width="10" height="32" rx="2" fill="#ffffff" />
+        `;
+      }
+
+      // Óculos
+      let glassesSVG = "";
+      if (cfg.glasses === "round") {
+        glassesSVG = `
+          <circle cx="92" cy="100" r="14" fill="rgba(255,255,255,0.12)" stroke="#1e293b" stroke-width="2.6" />
+          <circle cx="128" cy="100" r="14" fill="rgba(255,255,255,0.12)" stroke="#1e293b" stroke-width="2.6" />
+          <line x1="106" y1="100" x2="114" y2="100" stroke="#1e293b" stroke-width="2.6" />
+          <line x1="66" y1="97" x2="78" y2="100" stroke="#1e293b" stroke-width="2" />
+          <line x1="142" y1="100" x2="154" y2="97" stroke="#1e293b" stroke-width="2" />
+        `;
+      } else if (cfg.glasses === "rect") {
+        glassesSVG = `
+          <rect x="77" y="90" width="28" height="19" rx="4" fill="rgba(255,255,255,0.12)" stroke="#0f172a" stroke-width="2.6" />
+          <rect x="115" y="90" width="28" height="19" rx="4" fill="rgba(255,255,255,0.12)" stroke="#0f172a" stroke-width="2.6" />
+          <line x1="105" y1="98" x2="115" y2="98" stroke="#0f172a" stroke-width="2.6" />
+        `;
+      }
+
+      // Acessório de Pesquisa
+      let accessorySVG = "";
+      if (cfg.accessory === "book") {
+        accessorySVG = `
+          <g transform="translate(136, 162) rotate(-8)">
+            <rect x="0" y="0" width="44" height="52" rx="4" fill="#7f1d1d" stroke="#eab856" stroke-width="2" />
+            <rect x="5" y="4" width="34" height="44" fill="none" stroke="#eab856" stroke-width="1" />
+            <text x="22" y="24" text-anchor="middle" fill="#fde68a" font-size="6.5" font-family="serif" font-weight="bold">TEORIA DO</text>
+            <text x="22" y="33" text-anchor="middle" fill="#fde68a" font-size="6.5" font-family="serif" font-weight="bold">DIREITO</text>
+          </g>
+        `;
+      } else if (cfg.accessory === "coffee") {
+        accessorySVG = `
+          <g transform="translate(148, 174)">
+            <path d="M4,6 Q10,0 8,-6 M16,6 Q22,0 20,-6" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" />
+            <rect x="0" y="8" width="26" height="30" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+            <path d="M26,13 C34,13 34,29 26,29" fill="none" stroke="#f8fafc" stroke-width="3.5" />
+            <rect x="3" y="16" width="20" height="10" fill="#b47b22" />
+          </g>
+        `;
+      } else if (cfg.accessory === "laptop") {
+        accessorySVG = `
+          <g transform="translate(128, 172)">
+            <rect x="0" y="0" width="54" height="36" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+            <circle cx="27" cy="18" r="5" fill="#eab856" />
+          </g>
+        `;
+      } else if (cfg.accessory === "magnifier") {
+        accessorySVG = `
+          <g transform="translate(146, 164)">
+            <circle cx="16" cy="16" r="14" fill="rgba(186,230,253,0.45)" stroke="#eab856" stroke-width="3.5" />
+            <line x1="26" y1="26" x2="38" y2="40" stroke="#78350f" stroke-width="5" stroke-linecap="round" />
+          </g>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bgGlow" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#2c5282" />
+              <stop offset="100%" stop-color="#0b162c" />
+            </radialGradient>
+          </defs>
+          <rect width="220" height="220" fill="url(#bgGlow)" />
+          ${hairBack}
+          <!-- Pescoço -->
+          <rect x="95" y="132" width="30" height="32" rx="8" fill="${neckShade}" />
+          ${outfitSVG}
+          <!-- Orelhas -->
+          <circle cx="65" cy="102" r="9" fill="${skin}" />
+          <circle cx="155" cy="102" r="9" fill="${skin}" />
+          <!-- Rosto -->
+          <path d="M66,85 C66,52 154,52 154,85 L154,108 C154,136 132,148 110,148 C88,148 66,136 66,108 Z" fill="${skin}" />
+          <!-- Sobrancelhas -->
+          <path d="M81,87 Q92,83 102,87" fill="none" stroke="${hairColor}" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M118,87 Q128,83 139,87" fill="none" stroke="${hairColor}" stroke-width="2.6" stroke-linecap="round" />
+          <!-- Olhos -->
+          <circle cx="92" cy="100" r="4" fill="#1e293b" />
+          <circle cx="128" cy="100" r="4" fill="#1e293b" />
+          <circle cx="93.3" cy="98.7" r="1.3" fill="#ffffff" />
+          <circle cx="129.3" cy="98.7" r="1.3" fill="#ffffff" />
+          <!-- Nariz e Sorriso Acadêmico -->
+          <path d="M110,101 L107,114 L113,115" fill="none" stroke="${neckShade}" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M98,126 Q110,134 122,126" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round" />
+          ${glassesSVG}
+          ${hairFront}
+          ${accessorySVG}
+        </svg>
+      `;
+    }
+
+    // Retratos estilizados dos Mestres Teóricos e Prof. Leonel
+    function getScholarPortraitSVG(id) {
+      const portraits = {
+        leonel: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#172c4d"/>
+            <rect x="51" y="72" width="18" height="20" fill="#d9a679"/>
+            <path d="M22,120 C25,92 42,86 60,86 C78,86 95,92 98,120 Z" fill="#0f172a"/>
+            <polygon points="60,88 50,90 60,118 70,90" fill="#ffffff"/>
+            <polygon points="60,92 57,98 59,118 61,118 63,98" fill="#b47b22"/>
+            <path d="M36,48 C36,28 84,28 84,48 L84,62 C84,78 72,85 60,85 C48,85 36,78 36,62 Z" fill="#eab88a"/>
+            <!-- Cabelo preto fiel ao Prof. Dr. Leonel Severo Rocha -->
+            <path d="M35,50 C34,26 48,20 60,20 C72,20 86,26 85,50 C81,36 73,32 60,32 C47,32 39,36 35,50 Z" fill="#0b0f19"/>
+            <!-- Óculos pretos marcantes -->
+            <rect x="41" y="49" width="16" height="11" rx="2.5" fill="rgba(15,23,42,0.22)" stroke="#090d16" stroke-width="2.8"/>
+            <rect x="63" y="49" width="16" height="11" rx="2.5" fill="rgba(15,23,42,0.22)" stroke="#090d16" stroke-width="2.8"/>
+            <line x1="57" y1="54.5" x2="63" y2="54.5" stroke="#090d16" stroke-width="2.8"/>
+            <circle cx="49" cy="54.5" r="2.2" fill="#090d16"/>
+            <circle cx="71" cy="54.5" r="2.2" fill="#090d16"/>
+            <path d="M51,69 Q60,66 69,69" fill="none" stroke="#0b0f19" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M53,74 Q60,78 67,74" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        `,
+        kelsen: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#1e3a8a"/>
+            <path d="M22,120 C25,92 42,86 60,86 C78,86 95,92 98,120 Z" fill="#111827"/>
+            <polygon points="60,88 50,90 60,118 70,90" fill="#f8fafc"/>
+            <polygon points="60,92 56,97 58,118 62,118 64,97" fill="#1d4ed8"/>
+            <path d="M37,48 C37,28 83,28 83,48 L83,63 C83,79 72,85 60,85 C48,85 37,79 37,63 Z" fill="#f3cfa8"/>
+            <!-- Cabelo repartido de lado clássico -->
+            <path d="M36,48 C36,26 50,21 62,21 C74,21 84,28 84,48 C79,34 68,31 54,33 C44,34 39,40 36,48 Z" fill="#e2e8f0"/>
+            <!-- Óculos redondos finos -->
+            <circle cx="49" cy="55" r="7.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+            <circle cx="71" cy="55" r="7.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+            <line x1="56.5" y1="55" x2="63.5" y2="55" stroke="#334155" stroke-width="1.6"/>
+            <circle cx="49" cy="55" r="2.2" fill="#0f172a"/>
+            <circle cx="71" cy="55" r="2.2" fill="#0f172a"/>
+            <line x1="53" y1="73" x2="67" y2="73" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `,
+        bobbio: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#115e59"/>
+            <path d="M22,120 C25,92 42,86 60,86 C78,86 95,92 98,120 Z" fill="#1f2937"/>
+            <polygon points="60,88 50,90 60,118 70,90" fill="#ffffff"/>
+            <polygon points="60,92 56,97 58,118 62,118 64,97" fill="#0f766e"/>
+            <path d="M37,48 C37,27 83,27 83,48 L83,63 C83,79 72,85 60,85 C48,85 37,79 37,63 Z" fill="#f1c69c"/>
+            <!-- Cabelo branco penteado para trás -->
+            <path d="M36,48 C37,25 50,20 60,20 C70,20 83,25 84,48 C80,33 70,29 60,29 C50,29 40,33 36,48 Z" fill="#f8fafc"/>
+            <!-- Óculos de armação escura -->
+            <rect x="41" y="49" width="16" height="11" rx="3" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+            <rect x="63" y="49" width="16" height="11" rx="3" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="57" y1="54" x2="63" y2="54" stroke="#1e293b" stroke-width="2.2"/>
+            <circle cx="49" cy="54.5" r="2.2" fill="#0f172a"/>
+            <circle cx="71" cy="54.5" r="2.2" fill="#0f172a"/>
+            <path d="M52,72 Q60,76 68,72" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `,
+        dworkin: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#4c1d95"/>
+            <path d="M22,120 C25,92 42,86 60,86 C78,86 95,92 98,120 Z" fill="#312e81"/>
+            <polygon points="60,88 50,90 60,118 70,90" fill="#f8fafc"/>
+            <!-- Gravata borboleta característica -->
+            <polygon points="60,94 52,90 52,98" fill="#d49a35"/>
+            <polygon points="60,94 68,90 68,98" fill="#d49a35"/>
+            <path d="M37,48 C37,28 83,28 83,48 L83,63 C83,79 72,85 60,85 C48,85 37,79 37,63 Z" fill="#f5cfa6"/>
+            <path d="M36,50 C35,28 48,22 60,22 C72,22 85,28 84,50 C80,36 72,33 60,33 C48,33 40,36 36,50 Z" fill="#cbd5e1"/>
+            <circle cx="49" cy="54" r="2.3" fill="#0f172a"/>
+            <circle cx="71" cy="54" r="2.3" fill="#0f172a"/>
+            <path d="M51,71 Q60,76 69,71" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `,
+        luhmann: `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" fill="#78350f"/>
+            <path d="M22,120 C25,92 42,86 60,86 C78,86 95,92 98,120 Z" fill="#1e293b"/>
+            <polygon points="60,88 50,90 60,118 70,90" fill="#f8fafc"/>
+            <polygon points="60,92 56,97 58,118 62,118 64,97" fill="#b45309"/>
+            <path d="M37,48 C37,28 83,28 83,48 L83,63 C83,79 72,85 60,85 C48,85 37,79 37,63 Z" fill="#f2cba2"/>
+            <path d="M36,48 C37,26 50,21 60,21 C70,21 83,26 84,48 C79,34 69,31 60,31 C51,31 41,34 36,48 Z" fill="#e2e8f0"/>
+            <!-- Óculos clássicos de sociólogo -->
+            <rect x="41" y="49" width="16" height="11" rx="2" fill="rgba(255,255,255,0.12)" stroke="#0f172a" stroke-width="2"/>
+            <rect x="63" y="49" width="16" height="11" rx="2" fill="rgba(255,255,255,0.12)" stroke="#0f172a" stroke-width="2"/>
+            <line x1="57" y1="54" x2="63" y2="54" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="49" cy="54.5" r="2.2" fill="#0f172a"/>
+            <circle cx="71" cy="54.5" r="2.2" fill="#0f172a"/>
+            <path d="M52,72 Q60,75 68,72" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `
+      };
+      return portraits[id] || portraits.leonel;
+    }
+
+    function adjustColor(hex, amount) {
+      let col = hex.replace("#", "");
+      let num = parseInt(col, 16);
+      let r = Math.min(255, Math.max(0, (num >> 16) + amount));
+      let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amount));
+      let b = Math.min(255, Math.max(0, (num & 0x0000ff) + amount));
+      return "#" + (g | (b << 8) | (r << 16)).toString(16).padStart(6, "0");
+    }
+
+    /* ==========================================================================
+       QUADRO ACADÊMICO EDITÁVEL (EGRESSOS, ORIENTANDOS & INICIAÇÃO CIENTÍFICA)
+       ========================================================================== */
+    function loadRoster() {
+      try {
+        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_ROSTER];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_ROSTER];
+      } catch (err) {
+        return [...DEFAULT_ROSTER];
+      }
+    }
+
+    function saveRoster(list) {
+      try {
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        // Ignora falhas de armazenamento em modo privado restrito
+      }
+    }
+
+    function getCategoryLabel(category) {
+      if (category === "ic") return "Iniciação Científica · Graduando(a)";
+      if (category === "orientandos") return "Orientando(a) · Mestre/Doutor";
+      return "Orientado(a) · Mestre/Doutor";
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById("roster-grid");
+      const roster = loadRoster();
+      const filtered = state.rosterFilter === "all"
+        ? roster
+        : roster.filter(m => m.category === state.rosterFilter);
+
+      grid.innerHTML = "";
+      filtered.forEach(member => {
+        const card = document.createElement("article");
+        card.className = "member-card";
+        card.innerHTML = `
+          <div class="member-role-badge">${member.roleLabel || getCategoryLabel(member.category)}</div>
+          <strong>${member.name}</strong>
+          <span>${member.topic}</span>
+          <div class="member-actions">
+            <button type="button" class="mini-btn" data-select-member="${member.id}">Usar no Avatar</button>
+          </div>
+        `;
+        card.querySelector("[data-select-member]").addEventListener("click", () => {
+          document.getElementById("researcher-name").value = member.name;
+          document.getElementById("preview-name").textContent = member.name;
+          const lineSelect = document.getElementById("research-line");
+          if (member.category === "ic") {
+            lineSelect.value = "Iniciação Científica (Graduação) · Sistemas Autopoiéticos";
+          } else if (member.category === "orientandos") {
+            lineSelect.value = "Mestrando(a) Orientando(a) · Teoria dos Sistemas";
+          } else {
+            lineSelect.value = "Egresso(a) Mestre/Doutor(a) · Hermenêutica e Autopoiese";
+          }
+          state.researchLine = lineSelect.value;
+          document.getElementById("preview-line").textContent = state.researchLine;
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function initRosterUI() {
+      const filtersEl = document.getElementById("roster-filters");
+      filtersEl.querySelectorAll("button[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.rosterFilter = btn.dataset.filter;
+          updateSelectionClasses(filtersEl, btn);
+          renderRoster();
+        });
+      });
+
+      const form = document.getElementById("roster-form");
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("member-name").value.trim();
+        const category = document.getElementById("member-category").value;
+        const topic = document.getElementById("member-topic").value.trim();
+        if (!name || !topic) return;
+
+        const roster = loadRoster();
+        roster.push({
+          id: "m_" + Date.now(),
+          name,
+          category,
+          roleLabel: getCategoryLabel(category),
+          topic
+        });
+        saveRoster(roster);
+        form.reset();
+        renderRoster();
+      });
+
+      renderRoster();
+    }
+
+    /* ==========================================================================
+       INICIALIZAÇÃO & CONTROLES DA TELA 1 (CRIADOR DE AVATAR)
+       ========================================================================== */
+    function initCreatorUI() {
+      // Swatches de Pele
+      const skinContainer = document.getElementById("skin-swatches");
+      CUSTOMIZATION_OPTIONS.skins.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "color-swatch" + (state.avatar.skin === s.hex ? " selected" : "");
+        btn.style.backgroundColor = s.hex;
+        btn.title = s.label;
+        btn.setAttribute("aria-label", s.label);
+        btn.addEventListener("click", () => {
+          state.avatar.skin = s.hex;
+          updateSelectionClasses(skinContainer, btn);
+          refreshAvatarPreviews();
+        });
+        skinContainer.appendChild(btn);
+      });
+
+      // Estilos de Cabelo
+      const hairStyleContainer = document.getElementById("hair-styles");
+      CUSTOMIZATION_OPTIONS.hairStyles.forEach(h => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (state.avatar.hairStyle === h.id ? " selected" : "");
+        btn.textContent = h.label;
+        btn.addEventListener("click", () => {
+          state.avatar.hairStyle = h.id;
+          updateSelectionClasses(hairStyleContainer, btn);
+          refreshAvatarPreviews();
+        });
+        hairStyleContainer.appendChild(btn);
+      });
+
+      // Cores de Cabelo
+      const hairColorContainer = document.getElementById("hair-colors");
+      CUSTOMIZATION_OPTIONS.hairColors.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "color-swatch" + (state.avatar.hairColor === c.hex ? " selected" : "");
+        btn.style.backgroundColor = c.hex;
+        btn.title = c.label;
+        btn.setAttribute("aria-label", c.label);
+        btn.addEventListener("click", () => {
+          state.avatar.hairColor = c.hex;
+          updateSelectionClasses(hairColorContainer, btn);
+          refreshAvatarPreviews();
+        });
+        hairColorContainer.appendChild(btn);
+      });
+
+      // Óculos
+      const glassesContainer = document.getElementById("glasses-options");
+      CUSTOMIZATION_OPTIONS.glasses.forEach(g => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (state.avatar.glasses === g.id ? " selected" : "");
+        btn.textContent = g.label;
+        btn.addEventListener("click", () => {
+          state.avatar.glasses = g.id;
+          updateSelectionClasses(glassesContainer, btn);
+          refreshAvatarPreviews();
+        });
+        glassesContainer.appendChild(btn);
+      });
+
+      // Vestimenta
+      const outfitContainer = document.getElementById("outfit-options");
+      CUSTOMIZATION_OPTIONS.outfits.forEach(o => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (state.avatar.outfit === o.id ? " selected" : "");
+        btn.textContent = o.label;
+        btn.addEventListener("click", () => {
+          state.avatar.outfit = o.id;
+          updateSelectionClasses(outfitContainer, btn);
+          refreshAvatarPreviews();
+        });
+        outfitContainer.appendChild(btn);
+      });
+
+      // Acessório
+      const accContainer = document.getElementById("accessory-options");
+      CUSTOMIZATION_OPTIONS.accessories.forEach(a => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (state.avatar.accessory === a.id ? " selected" : "");
+        btn.textContent = a.label;
+        btn.addEventListener("click", () => {
+          state.avatar.accessory = a.id;
+          updateSelectionClasses(accContainer, btn);
+          refreshAvatarPreviews();
+        });
+        accContainer.appendChild(btn);
+      });
+
+      // Nome e Linha de Pesquisa em tempo real
+      const nameInput = document.getElementById("researcher-name");
+      const lineSelect = document.getElementById("research-line");
+
+      nameInput.addEventListener("input", () => {
+        const val = nameInput.value.trim();
+        document.getElementById("preview-name").textContent = val || "Pesquisador(a) UNISINOS";
+      });
+
+      lineSelect.addEventListener("change", () => {
+        state.researchLine = lineSelect.value;
+        document.getElementById("preview-line").textContent = state.researchLine;
+      });
+
+      refreshAvatarPreviews();
+    }
+
+    function updateSelectionClasses(container, activeBtn) {
+      Array.from(container.children).forEach(child => child.classList.remove("selected"));
+      activeBtn.classList.add("selected");
+    }
+
+    function refreshAvatarPreviews() {
+      const svgMarkup = renderPlayerAvatarSVG(state.avatar);
+      document.getElementById("avatar-preview-container").innerHTML = svgMarkup;
+      document.getElementById("hud-avatar").innerHTML = svgMarkup;
+      document.getElementById("final-player-avatar").innerHTML = svgMarkup;
+    }
+
+    /* ==========================================================================
+       NAVEGAÇÃO ENTRE TELAS & LÓGICA DA TELA 2 (DILEMA TEÓRICO)
+       ========================================================================== */
+    function switchScreen(stepNum) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(`screen-${stepNum}`).classList.add("active");
+
+      for (let i = 1; i <= 3; i++) {
+        const pill = document.getElementById(`pill-step-${i}`);
+        pill.classList.remove("active", "completed");
+        if (i < stepNum) pill.classList.add("completed");
+        if (i === stepNum) pill.classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startCaseSimulation() {
+      const rawName = document.getElementById("researcher-name").value.trim();
+      state.name = rawName || "Pesquisador(a) UNISINOS";
+      state.researchLine = document.getElementById("research-line").value;
+
+      // Reset de métricas iniciais
+      state.metrics = { autonomy: 50, coherence: 50, openness: 50 };
+      updateMetricsUI();
+
+      // Atualiza HUD
+      document.getElementById("hud-name").textContent = state.name;
+      document.getElementById("hud-line").textContent = state.researchLine;
+      document.getElementById("leonel-portrait-box").innerHTML = getScholarPortraitSVG("leonel");
+      refreshAvatarPreviews();
+
+      renderTheoristTabs();
+      selectTheorist(state.activeTheorist);
+      renderDecisionOptions();
+
+      switchScreen(2);
+    }
+
+    function renderTheoristTabs() {
+      const container = document.getElementById("theorists-tabs");
+      container.innerHTML = "";
+
+      Object.values(THEORISTS).forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theorist-card-btn" +
+          (state.activeTheorist === t.id ? " active" : "") +
+          (state.consultedTheorists.has(t.id) ? " consulted" : "");
+        btn.style.setProperty("--theorist-color", t.color);
+
+        btn.innerHTML = `
+          <span class="consulted-dot" title="Parecer consultado"></span>
+          <div class="theorist-mini-svg">${getScholarPortraitSVG(t.id)}</div>
+          <h3>${t.name}</h3>
+          <span>${t.era.split("(")[0].trim()}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          selectTheorist(t.id);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function selectTheorist(id) {
+      state.activeTheorist = id;
+      state.consultedTheorists.add(id);
+      renderTheoristTabs();
+
+      const t = THEORISTS[id];
+      const box = document.getElementById("theorist-dialogue-box");
+      box.style.setProperty("--active-theorist-color", t.color);
+      box.innerHTML = `
+        <div class="dialogue-header">
+          <h4>${t.name} — <span style="font-weight:normal; font-size:0.95rem; color:#475569;">${t.era}</span></h4>
+          <span class="concept-chip">${t.concept}</span>
+        </div>
+        <p class="dialogue-quote">${t.quote}</p>
+        <div class="dialogue-analysis">
+          <strong>Chave de Leitura para o Grupo:</strong> ${t.analysis}
+        </div>
+      `;
+    }
+
+    function renderDecisionOptions() {
+      const grid = document.getElementById("decisions-grid");
+      grid.innerHTML = "";
+
+      DECISIONS.forEach(d => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "decision-btn";
+        btn.innerHTML = `
+          <div>
+            <div class="decision-label">${d.tag}</div>
+            <div class="decision-title">${d.title}</div>
+          </div>
+          <div class="decision-desc">${d.desc}</div>
+        `;
+        btn.addEventListener("click", () => finalizeDecision(d));
+        grid.appendChild(btn);
+      });
+    }
+
+    function clampMetric(val) {
+      return Math.max(5, Math.min(100, val));
+    }
+
+    function updateMetricsUI() {
+      const { autonomy, coherence, openness } = state.metrics;
+
+      document.getElementById("val-autonomy").textContent = `${autonomy}%`;
+      document.getElementById("bar-autonomy").style.width = `${autonomy}%`;
+
+      document.getElementById("val-coherence").textContent = `${coherence}%`;
+      document.getElementById("bar-coherence").style.width = `${coherence}%`;
+
+      document.getElementById("val-openness").textContent = `${openness}%`;
+      document.getElementById("bar-openness").style.width = `${openness}%`;
+    }
+
+    /* ==========================================================================
+       TELA 3: PARECER FINAL & SÍNTESE EPISTEMOLÓGICA
+       ========================================================================== */
+    function finalizeDecision(decision) {
+      state.selectedDecision = decision;
+
+      state.metrics.autonomy = clampMetric(50 + decision.delta.autonomy);
+      state.metrics.coherence = clampMetric(50 + decision.delta.coherence);
+      state.metrics.openness = clampMetric(50 + decision.delta.openness);
+      updateMetricsUI();
+
+      // Preenche Tela 3
+      const badge = document.getElementById("verdict-badge");
+      badge.textContent = decision.verdictType;
+      badge.style.backgroundColor = decision.badgeBg;
+      badge.style.color = decision.badgeColor;
+
+      document.getElementById("verdict-title").textContent = decision.headline;
+      document.getElementById("final-player-name").textContent = state.name;
+      document.getElementById("final-player-line").textContent = state.researchLine;
+      document.getElementById("final-leonel-avatar").innerHTML = getScholarPortraitSVG("leonel");
+      refreshAvatarPreviews();
+
+      // Barras finais
+      const { autonomy, coherence, openness } = state.metrics;
+      document.getElementById("final-val-autonomy").textContent = `${autonomy}%`;
+      document.getElementById("final-bar-autonomy").style.width = `${autonomy}%`;
+
+      document.getElementById("final-val-coherence").textContent = `${coherence}%`;
+      document.getElementById("final-bar-coherence").style.width = `${coherence}%`;
+
+      document.getElementById("final-val-openness").textContent = `${openness}%`;
+      document.getElementById("final-bar-openness").style.width = `${openness}%`;
+
+      // Síntese Epistemológica
+      document.getElementById("synthesis-content").innerHTML = `
+        <h3>Síntese Epistemológica • Linha: ${state.researchLine}</h3>
+        ${decision.feedback}
+        <p style="margin-bottom:0; font-size:0.88rem; color:#475569;">
+          <em>Nota do Seminário:</em> Você consultou <strong>${state.consultedTheorists.size} de 4</strong> matrizes teóricas clássicas antes de proferir seu voto.
+        </p>
+      `;
+
+      // Bibliografia
+      const biblioList = document.getElementById("biblio-list");
+      biblioList.innerHTML = "";
+      decision.biblio.forEach(ref => {
+        const li = document.createElement("li");
+        li.textContent = ref;
+        biblioList.appendChild(li);
+      });
+
+      switchScreen(3);
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS GLOBAIS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initCreatorUI();
+      initRosterUI();
+
+      document.getElementById("btn-start-game").addEventListener("click", startCaseSimulation);
+
+      document.getElementById("btn-edit-avatar").addEventListener("click", () => {
+        switchScreen(1);
+      });
+
+      document.getElementById("btn-replay-case").addEventListener("click", () => {
+        state.metrics = { autonomy: 50, coherence: 50, openness: 50 };
+        updateMetricsUI();
+        switchScreen(2);
+      });
+    });
+  </script>
+</body>
+</html>
